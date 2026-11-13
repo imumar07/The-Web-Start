@@ -56,14 +56,16 @@ export function ClientsManager() {
     try {
       const fullPhone = form.phone ? `${form.phoneCode} ${form.phone}` : "";
       const body = editing
-        ? { name: form.name, company: form.company, phone: fullPhone, status: form.status }
+        ? { name: form.name, company: form.company, phone: fullPhone, status: form.status, ...(form.password ? { password: form.password } : {}) }
         : { ...form, phone: fullPhone };
       const url = editing ? `/api/admin/clients/${editing.id}` : "/api/admin/clients";
       const method = editing ? "PUT" : "POST";
       const res = await fetch(url, { method, headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
       const data = await res.json();
       if (data.success) { setShowForm(false); load(); }
-    } finally { setSaving(false); }
+      else alert(data.error ?? "Failed to save client");
+    } catch { alert("Network error. Please try again."); }
+    finally { setSaving(false); }
   };
 
   const handleDelete = async () => {
@@ -159,9 +161,12 @@ export function ClientsManager() {
                     <Input label="Full Name" value={form.name} onChange={e => setForm(f => ({ ...f, name: e.target.value }))} required />
                     <Input label="Email" type="email" value={form.email} onChange={e => setForm(f => ({ ...f, email: e.target.value }))} required disabled={!!editing} />
                   </div>
-                  {!editing && (
-                    <Input label="Password" type="password" value={form.password} onChange={e => setForm(f => ({ ...f, password: e.target.value }))} required minLength={8} placeholder="Min 8 characters" />
-                  )}
+                  <Input
+                    label={editing ? "New Password (leave blank to keep current)" : "Password"}
+                    type="password" value={form.password}
+                    onChange={e => setForm(f => ({ ...f, password: e.target.value }))}
+                    required={!editing} minLength={8} autoComplete="new-password"
+                    placeholder="Min 8 characters" />
                   <Input label="Company Name" value={form.company} onChange={e => setForm(f => ({ ...f, company: e.target.value }))} placeholder="Acme Pvt. Ltd." />
                   <div className="space-y-1.5">
                     <label className="text-xs font-medium text-gray-400">Phone Number</label>
