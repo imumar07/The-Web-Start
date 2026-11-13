@@ -47,3 +47,10 @@ export async function updateReferral(db: D1Database, id: number, data: Partial<C
 export async function deleteReferral(db: D1Database, id: number) {
   return db.prepare("DELETE FROM referrals WHERE id=?").bind(id).run();
 }
+
+export async function getClientReferrals(db: D1Database, clientId: number): Promise<Referral[]> {
+  const { results } = await db.prepare(
+    "SELECT * FROM referrals WHERE referrer_client_id=? ORDER BY referral_date DESC, id DESC"
+  ).bind(clientId).all<Referral>();
+  return results ?? [];
+}

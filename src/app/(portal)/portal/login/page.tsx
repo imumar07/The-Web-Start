@@ -11,7 +11,9 @@ import { Input } from "@/components/ui/Input";
 function PortalLoginForm() {
   const router = useRouter();
   const params = useSearchParams();
-  const from = params.get("from") ?? "/dashboard";
+  const rawFrom = params.get("from") ?? "";
+  // Only allow same-site paths (blocks open redirects like //evil.com)
+  const from = rawFrom.startsWith("/") && !rawFrom.startsWith("//") ? rawFrom : "/dashboard";
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [showPw, setShowPw] = useState(false);

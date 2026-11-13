@@ -15,27 +15,27 @@ function PaymentBanner() {
   if (!status) return null;
 
   if (status === "success") return (
-    <div className="flex items-center gap-3 px-5 py-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-300 mb-6">
+    <div className="flex items-center gap-3 px-5 py-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 mb-6">
       <CheckCircle className="w-5 h-5 flex-shrink-0" />
       <div>
         <div className="font-semibold text-sm">Payment Successful</div>
-        <div className="text-xs text-emerald-400/80 mt-0.5">Your payment has been recorded. Invoice status has been updated.</div>
+        <div className="text-xs text-emerald-600 mt-0.5">Your payment has been recorded. Invoice status has been updated.</div>
       </div>
     </div>
   );
 
   if (status === "failed") return (
-    <div className="flex items-center gap-3 px-5 py-4 rounded-2xl bg-red-500/10 border border-red-500/20 text-red-300 mb-6">
+    <div className="flex items-center gap-3 px-5 py-4 rounded-2xl bg-red-500/10 border border-red-500/20 text-red-600 mb-6">
       <XCircle className="w-5 h-5 flex-shrink-0" />
       <div>
         <div className="font-semibold text-sm">Payment Failed</div>
-        <div className="text-xs text-red-400/80 mt-0.5">Your payment was not completed. Please try again.</div>
+        <div className="text-xs text-red-600 mt-0.5">Your payment was not completed. Please try again.</div>
       </div>
     </div>
   );
 
   return (
-    <div className="flex items-center gap-3 px-5 py-4 rounded-2xl bg-yellow-500/10 border border-yellow-500/20 text-yellow-300 mb-6">
+    <div className="flex items-center gap-3 px-5 py-4 rounded-2xl bg-yellow-500/10 border border-yellow-500/20 text-yellow-700 mb-6">
       <AlertCircle className="w-5 h-5 flex-shrink-0" />
       <div className="font-semibold text-sm">Payment status unknown. Please check back shortly.</div>
     </div>
@@ -136,7 +136,7 @@ function PayNowButton({
           ? <><Loader2 className="w-4 h-4 animate-spin" /> Opening payment…</>
           : <><CreditCard className="w-4 h-4" /> Pay {currency} {balance.toLocaleString()}</>}
       </button>
-      {error && <p className="text-xs text-red-400 mt-1">{error}</p>}
+      {error && <p className="text-xs text-red-600 mt-1">{error}</p>}
     </div>
   );
 }
@@ -169,41 +169,41 @@ function InvoiceDetailContent() {
     <div className="p-6 lg:p-8 max-w-[1200px] mx-auto">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between mb-6">
         <div>
-          <h1 className="font-display font-bold text-3xl text-white">Invoice details</h1>
+          <h1 className="font-display font-bold text-3xl text-gray-900">Invoice details</h1>
           <p className="text-gray-500 text-sm">Review items, payment status and payment history.</p>
         </div>
         <Link href="/dashboard/invoices"
-          className="inline-flex items-center rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm text-white transition hover:bg-white/10">
+          className="inline-flex items-center rounded-full border border-gray-200 bg-gray-50 px-4 py-2 text-sm text-gray-900 transition hover:bg-gray-100">
           ← Back to invoices
         </Link>
       </div>
 
       <Suspense fallback={null}><PaymentBanner /></Suspense>
 
-      <div className="glass rounded-3xl border border-white/10 p-6">
+      <div className="bg-white shadow-sm rounded-3xl border border-gray-200 p-6">
         {loading ? (
-          <div className="py-20 text-center text-gray-400">Loading invoice details…</div>
+          <div className="py-20 text-center text-gray-600">Loading invoice details…</div>
         ) : !invoice ? (
-          <div className="py-20 text-center text-gray-400">Invoice not found.</div>
+          <div className="py-20 text-center text-gray-600">Invoice not found.</div>
         ) : (
           <div className="space-y-8">
             {/* Header row */}
             <div className="grid gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
               <div className="space-y-4">
                 <div className="flex flex-wrap items-center gap-3">
-                  <span className="font-mono text-sm text-purple-300">{invoice.invoice_no}</span>
+                  <span className="font-mono text-sm text-purple-600">{invoice.invoice_no}</span>
                   <StatusBadge status={invoice.status} />
                 </div>
-                <div className="text-gray-400 text-sm">{invoice.project_title ?? "General invoice"}</div>
+                <div className="text-gray-600 text-sm">{invoice.project_title ?? "General invoice"}</div>
                 <div className="grid gap-2 sm:grid-cols-3">
                   {[
                     ["Issue date",  new Date(invoice.issue_date).toLocaleDateString()],
                     ["Due date",    new Date(invoice.due_date).toLocaleDateString()],
                     ["Balance",     `${invoice.currency} ${balance.toLocaleString()}`],
                   ].map(([label, value]) => (
-                    <div key={label} className="rounded-3xl bg-slate-950/70 p-4">
+                    <div key={label} className="rounded-3xl bg-gray-50 p-4">
                       <div className="text-xs uppercase tracking-[0.18em] text-gray-500">{label}</div>
-                      <div className="mt-2 font-semibold text-white">{value}</div>
+                      <div className="mt-2 font-semibold text-gray-900">{value}</div>
                     </div>
                   ))}
                 </div>
@@ -218,33 +218,33 @@ function InvoiceDetailContent() {
                   />
                 )}
                 {paid && (
-                  <div className="flex items-center gap-2 text-emerald-400 text-sm font-semibold">
+                  <div className="flex items-center gap-2 text-emerald-600 text-sm font-semibold">
                     <CheckCircle className="w-4 h-4" /> Payment successful!
                   </div>
                 )}
               </div>
 
               {/* Totals card */}
-              <div className="rounded-3xl bg-slate-950/70 p-6">
-                <div className="text-sm text-gray-400">Total invoice</div>
-                <div className="mt-2 text-3xl font-bold text-white">
+              <div className="rounded-3xl bg-gray-50 p-6">
+                <div className="text-sm text-gray-600">Total invoice</div>
+                <div className="mt-2 text-3xl font-bold text-gray-900">
                   {invoice.currency} {invoice.total.toLocaleString()}
                 </div>
-                <div className="mt-4 grid gap-2 text-sm text-gray-400">
+                <div className="mt-4 grid gap-2 text-sm text-gray-600">
                   {[
                     ["Subtotal", invoice.subtotal],
                     ["Tax",      invoice.tax_amount],
                     ["Discount", invoice.discount],
                   ].map(([label, value], i, arr) => (
                     <div key={String(label)}
-                      className={`flex items-center justify-between pb-2 ${i < arr.length - 1 ? "border-b border-white/10" : ""}`}>
+                      className={`flex items-center justify-between pb-2 ${i < arr.length - 1 ? "border-b border-gray-200" : ""}`}>
                       <span>{label}</span>
                       <span>{invoice.currency} {Number(value).toLocaleString()}</span>
                     </div>
                   ))}
                 </div>
                 {invoice.amount_paid > 0 && (
-                  <div className="mt-3 pt-3 border-t border-white/10 flex justify-between text-sm text-emerald-400">
+                  <div className="mt-3 pt-3 border-t border-gray-200 flex justify-between text-sm text-emerald-600">
                     <span>Amount paid</span>
                     <span>{invoice.currency} {invoice.amount_paid.toLocaleString()}</span>
                   </div>
@@ -253,17 +253,17 @@ function InvoiceDetailContent() {
             </div>
 
             {/* Line items */}
-            <div className="rounded-3xl border border-white/10 bg-slate-950/70 p-6">
+            <div className="rounded-3xl border border-gray-200 bg-gray-50 p-6">
               <div className="mb-4 flex items-center justify-between gap-4">
                 <div>
-                  <h2 className="text-lg font-semibold text-white">Invoice items</h2>
-                  <p className="text-sm text-gray-400">Detailed breakdown of billed work.</p>
+                  <h2 className="text-lg font-semibold text-gray-900">Invoice items</h2>
+                  <p className="text-sm text-gray-600">Detailed breakdown of billed work.</p>
                 </div>
-                <div className="text-sm text-gray-400">{invoice.items.length} line item{invoice.items.length === 1 ? "" : "s"}</div>
+                <div className="text-sm text-gray-600">{invoice.items.length} line item{invoice.items.length === 1 ? "" : "s"}</div>
               </div>
-              <div className="overflow-hidden rounded-3xl border border-white/10">
-                <table className="min-w-full text-left text-sm text-gray-300">
-                  <thead className="bg-slate-900/80 text-xs uppercase tracking-[0.18em] text-gray-500">
+              <div className="overflow-hidden rounded-3xl border border-gray-200">
+                <table className="min-w-full text-left text-sm text-gray-700">
+                  <thead className="bg-gray-50 text-xs uppercase tracking-[0.18em] text-gray-500">
                     <tr>
                       <th className="px-4 py-3">Description</th>
                       <th className="px-4 py-3 text-right">Qty</th>
@@ -273,13 +273,13 @@ function InvoiceDetailContent() {
                   </thead>
                   <tbody>
                     {invoice.items.map((item) => (
-                      <tr key={item.id} className="border-t border-white/10">
+                      <tr key={item.id} className="border-t border-gray-200">
                         <td className="px-4 py-4">{item.description}</td>
-                        <td className="px-4 py-4 text-right text-gray-300">{item.quantity}</td>
-                        <td className="px-4 py-4 text-right text-gray-300">
+                        <td className="px-4 py-4 text-right text-gray-700">{item.quantity}</td>
+                        <td className="px-4 py-4 text-right text-gray-700">
                           {invoice.currency} {item.unit_price.toLocaleString()}
                         </td>
-                        <td className="px-4 py-4 text-right font-semibold text-white">
+                        <td className="px-4 py-4 text-right font-semibold text-gray-900">
                           {invoice.currency} {item.amount.toLocaleString()}
                         </td>
                       </tr>
@@ -290,23 +290,23 @@ function InvoiceDetailContent() {
             </div>
 
             {/* Payment history */}
-            <div className="rounded-3xl border border-white/10 bg-slate-950/70 p-6">
+            <div className="rounded-3xl border border-gray-200 bg-gray-50 p-6">
               <div className="mb-4 flex items-center justify-between gap-4">
                 <div>
-                  <h2 className="text-lg font-semibold text-white">Payment history</h2>
-                  <p className="text-sm text-gray-400">Payments recorded against this invoice.</p>
+                  <h2 className="text-lg font-semibold text-gray-900">Payment history</h2>
+                  <p className="text-sm text-gray-600">Payments recorded against this invoice.</p>
                 </div>
-                <div className="text-sm text-gray-400">
+                <div className="text-sm text-gray-600">
                   {invoice.payments.length} payment{invoice.payments.length === 1 ? "" : "s"}
                 </div>
               </div>
               {invoice.payments.length ? (
                 <div className="space-y-4">
                   {invoice.payments.map((payment) => (
-                    <div key={payment.id} className="rounded-3xl border border-white/10 bg-slate-950/80 p-5">
+                    <div key={payment.id} className="rounded-3xl border border-gray-200 bg-gray-50 p-5">
                       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                         <div>
-                          <div className="text-sm font-semibold text-white capitalize">
+                          <div className="text-sm font-semibold text-gray-900 capitalize">
                             {payment.method === "razorpay" ? "Razorpay" : payment.method.replace(/_/g, " ")}
                           </div>
                           <div className="text-xs text-gray-500">
@@ -315,11 +315,11 @@ function InvoiceDetailContent() {
                         </div>
                         <div className="text-right">
                           <div className="text-xs text-gray-500 uppercase tracking-wider">Status</div>
-                          <div className="text-sm font-semibold text-white capitalize">{payment.status}</div>
+                          <div className="text-sm font-semibold text-gray-900 capitalize">{payment.status}</div>
                         </div>
                         <div className="text-right">
                           <div className="text-xs text-gray-500 uppercase tracking-wider">Amount</div>
-                          <div className="text-lg font-semibold text-emerald-300">
+                          <div className="text-lg font-semibold text-emerald-600">
                             {payment.currency} {payment.amount.toLocaleString()}
                           </div>
                         </div>
@@ -331,7 +331,7 @@ function InvoiceDetailContent() {
                   ))}
                 </div>
               ) : (
-                <div className="rounded-3xl border border-dashed border-white/10 bg-slate-950/80 p-6 text-center text-sm text-gray-400">
+                <div className="rounded-3xl border border-dashed border-gray-200 bg-gray-50 p-6 text-center text-sm text-gray-600">
                   No payments recorded yet.
                 </div>
               )}
@@ -345,7 +345,7 @@ function InvoiceDetailContent() {
 
 export default function DashboardInvoiceDetailPage() {
   return (
-    <Suspense fallback={<div className="p-8 text-gray-400 text-center">Loading…</div>}>
+    <Suspense fallback={<div className="p-8 text-gray-600 text-center">Loading…</div>}>
       <InvoiceDetailContent />
     </Suspense>
   );
