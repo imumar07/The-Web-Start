@@ -20,9 +20,9 @@ export default function ClientNotificationsPage() {
   };
 
   return (
-    <div className="p-6 lg:p-8 max-w-[800px] mx-auto">
+    <div className="p-4 sm:p-6 lg:p-8 max-w-[800px] mx-auto">
       <div className="flex items-end justify-between mb-8">
-        <h1 className="font-display font-bold text-3xl text-gray-900">Notifications</h1>
+        <h1 className="font-display font-bold text-2xl sm:text-3xl text-gray-900">Notifications</h1>
         {items?.some(n => !n.is_read) && <button onClick={markAllRead} className="text-sm text-purple-600 hover:text-purple-700">Mark all read</button>}
       </div>
       {error && <div className="text-red-600">{error}</div>}

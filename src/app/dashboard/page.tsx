@@ -58,7 +58,7 @@ export default function DashboardHome() {
 
   return (
     <div className="bg-gray-50 min-h-screen">
-      <div className="p-4 sm:p-6 lg:p-8 max-w-[1200px] mx-auto space-y-6">
+      <div className="p-4 sm:p-4 sm:p-6 lg:p-8 max-w-[1200px] mx-auto space-y-6">
         <header className="rounded-3xl bg-gradient-to-br from-[#2e1065] via-[#5b21b6] to-[#0891b2] p-6 sm:p-8 text-white flex flex-wrap items-center justify-between gap-4">
           <div>
             <h1 className="font-display font-bold text-2xl sm:text-3xl">
@@ -197,7 +197,7 @@ function Empty({ icon: Icon, text }: { icon: Icon; text: string }) {
 
 function Skeleton() {
   return (
-    <div className="p-4 sm:p-6 lg:p-8 max-w-[1200px] mx-auto space-y-6 animate-pulse" aria-label="Loading">
+    <div className="p-4 sm:p-4 sm:p-6 lg:p-8 max-w-[1200px] mx-auto space-y-6 animate-pulse" aria-label="Loading">
       <div className="h-28 rounded-3xl bg-gray-100" />
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         {[0, 1, 2, 3].map(i => <div key={i} className="h-32 rounded-2xl bg-gray-100" />)}

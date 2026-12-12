@@ -4,7 +4,7 @@ export const metadata = { title: "Blog — Admin" };
 
 export default function BlogPage() {
   return (
-    <div className="p-6 lg:p-8 max-w-[1400px]">
+    <div className="p-4 sm:p-6 lg:p-8 max-w-[1400px]">
       <BlogManager />
     </div>
   );

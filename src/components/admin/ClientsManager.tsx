@@ -117,8 +117,8 @@ export function ClientsManager() {
   ];
 
   return (
-    <div className="p-6 lg:p-8 max-w-[1400px]">
-      <div className="flex items-center justify-between mb-8">
+    <div className="p-4 sm:p-6 lg:p-8 max-w-[1400px]">
+      <div className="flex flex-wrap items-center justify-between gap-3 mb-8">
         <div>
           <h1 className="font-display font-bold text-2xl text-white mb-1">Clients</h1>
           <p className="text-gray-500 text-sm">{clients.length} total clients</p>
@@ -126,7 +126,7 @@ export function ClientsManager() {
         <Button onClick={openNew} icon={<Plus className="w-4 h-4" />}>Add Client</Button>
       </div>
 
-      <div className="glass rounded-2xl border border-white/[0.07] p-5">
+      <div className="glass rounded-2xl border border-white/[0.07] p-3 sm:p-5">
         <DataTable
           data={clients}
           columns={columns}
@@ -145,7 +145,7 @@ export function ClientsManager() {
               onClick={() => setShowForm(false)} />
             <div className="fixed inset-0 z-[51] overflow-y-auto overscroll-contain touch-pan-y">
               <div className="flex min-h-full items-center justify-center p-4">
-              <m.div className="glass-strong rounded-2xl p-7 w-full max-w-md border border-white/15 shadow-glass-lg my-8 max-h-[90vh] overflow-y-auto overscroll-contain"
+              <m.div className="glass-strong rounded-2xl p-5 sm:p-7 w-full max-w-md border border-white/15 shadow-glass-lg my-8 max-h-[90vh] overflow-y-auto overscroll-contain"
                 initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.9 }}
                 transition={{ type: "spring", stiffness: 300, damping: 25 }}>
                 <div className="flex items-center gap-3 mb-6">
@@ -157,7 +157,7 @@ export function ClientsManager() {
                   </h2>
                 </div>
                 <form onSubmit={handleSave} className="space-y-4">
-                  <div className="grid grid-cols-2 gap-4">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <Input label="Full Name" value={form.name} onChange={e => setForm(f => ({ ...f, name: e.target.value }))} required />
                     <Input label="Email" type="email" value={form.email} onChange={e => setForm(f => ({ ...f, email: e.target.value }))} required disabled={!!editing} />
                   </div>

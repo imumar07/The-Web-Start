@@ -70,7 +70,53 @@ export function DataTable<T extends Record<string, any>>({
         </div>
       )}
 
-      <div className="overflow-x-auto rounded-xl border border-white/[0.07]">
+      {/* Phones: one card per row, so nothing has to be scrolled sideways */}
+      <div className="md:hidden space-y-3">
+        {columns.some(c => c.sortable) && (
+          <select aria-label="Sort by" value={sortKey ? `${sortKey}:${sortDir}` : ""}
+            onChange={e => {
+              const [key, dir] = e.target.value.split(":");
+              setSortKey(key || null); setSortDir(dir === "asc" ? "asc" : "desc"); setPage(1);
+            }}
+            className="w-full bg-[#0a0a1f] border border-white/10 rounded-xl px-3 py-2 text-sm text-gray-300">
+            <option value="">Default order</option>
+            {columns.filter(c => c.sortable).flatMap(c => [
+              <option key={c.key + "asc"} value={`${c.key}:asc`}>{c.header} (ascending)</option>,
+              <option key={c.key + "desc"} value={`${c.key}:desc`}>{c.header} (descending)</option>,
+            ])}
+          </select>
+        )}
+        {loading ? (
+          <div className="py-12 text-center">
+            <div className="inline-block w-6 h-6 border-2 border-purple-500/30 border-t-purple-500 rounded-full animate-spin" />
+          </div>
+        ) : paginated.length === 0 ? (
+          <div className="py-12 text-center text-gray-600 text-sm">{emptyMessage}</div>
+        ) : (
+          paginated.map((row, i) => {
+            const cell = (col: Column<T>) => col.render ? col.render(row) : String(row[col.key] ?? "—");
+            const [first, ...rest] = columns;
+            return (
+              <div key={i} className="rounded-xl border border-white/[0.07] bg-white/[0.02] p-4 text-gray-300 break-words">
+                <div className="min-w-0">{cell(first)}</div>
+                <dl className="mt-3 space-y-2">
+                  {rest.filter(c => c.header).map(col => (
+                    <div key={col.key} className="flex items-center justify-between gap-3">
+                      <dt className="text-xs uppercase tracking-wider text-gray-500 shrink-0">{col.header}</dt>
+                      <dd className="min-w-0 text-right">{cell(col)}</dd>
+                    </div>
+                  ))}
+                </dl>
+                {rest.filter(c => !c.header).map(col => (
+                  <div key={col.key} className="mt-3 pt-3 border-t border-white/[0.07] [&_button]:p-2.5">{cell(col)}</div>
+                ))}
+              </div>
+            );
+          })
+        )}
+      </div>
+
+      <div className="hidden md:block overflow-x-auto rounded-xl border border-white/[0.07]">
         <table className="w-full text-sm">
           <thead>
             <tr className="border-b border-white/[0.07] bg-white/[0.02]">
@@ -115,7 +161,7 @@ export function DataTable<T extends Record<string, any>>({
       </div>
 
       {totalPages > 1 && (
-        <div className="flex items-center justify-between mt-4">
+        <div className="flex flex-wrap items-center justify-between gap-2 mt-4">
           <span className="text-xs text-gray-600">
             {(page - 1) * pageSize + 1}–{Math.min(page * pageSize, sorted.length)} of {sorted.length}
           </span>

@@ -118,7 +118,7 @@ function PrintPreview({ quote }: { quote: QuotationWithItems }) {
 
   return (
     <div className="space-y-4">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <h3 className="text-white font-semibold">Print Preview</h3>
         <div className="flex items-center gap-2">
           <button onClick={handlePreviewPdf}
@@ -138,7 +138,7 @@ function PrintPreview({ quote }: { quote: QuotationWithItems }) {
       <div id="quote-print-area" className="bg-white rounded-xl overflow-hidden text-gray-900 font-sans">
 
         {/* ── Header bar ── */}
-        <div className="flex justify-between items-start px-8 py-6 gap-6" style={{ background: "#0f0f23" }}>
+        <div className="flex flex-wrap justify-between items-start px-4 sm:px-8 py-6 gap-4 sm:gap-6" style={{ background: "#0f0f23" }}>
           <div className="flex items-center gap-3">
             <LogoMark className="w-10 h-10 flex-shrink-0" />
             <div>
@@ -160,7 +160,7 @@ function PrintPreview({ quote }: { quote: QuotationWithItems }) {
         <div className="h-[3px]" style={{ background: "#7c3aed" }} />
 
         {/* ── Meta row ── */}
-        <div className="flex gap-10 px-8 py-3 bg-gray-50 border-b border-gray-100 text-xs">
+        <div className="flex flex-wrap gap-x-10 gap-y-2 px-4 sm:px-8 py-3 bg-gray-50 border-b border-gray-100 text-xs">
           {[
             ["Issue Date", (quote.created_at ?? "").split("T")[0]],
             ["Valid Until", quote.valid_until ?? "—"],
@@ -174,7 +174,7 @@ function PrintPreview({ quote }: { quote: QuotationWithItems }) {
         </div>
 
         {/* ── Parties ── */}
-        <div className="grid grid-cols-2 gap-4 px-8 py-5 border-b border-gray-100">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 px-4 sm:px-8 py-5 border-b border-gray-100">
           {[
             {
               label: "From",
@@ -201,8 +201,8 @@ function PrintPreview({ quote }: { quote: QuotationWithItems }) {
         </div>
 
         {/* ── Items table ── */}
-        <div className="px-8 py-5">
-          <table className="w-full text-sm">
+        <div className="px-4 sm:px-8 py-5">
+          <div className="overflow-x-auto"><table className="w-full text-xs sm:text-sm">
             <thead>
               <tr style={{ background: "#0f0f23" }} className="rounded-lg">
                 <th className="text-left text-[9px] font-bold text-white uppercase tracking-wider py-2.5 pl-3 pr-2 rounded-l-lg w-7">#</th>
@@ -241,11 +241,11 @@ function PrintPreview({ quote }: { quote: QuotationWithItems }) {
                 <tr><td colSpan={8} className="py-10 text-center text-sm text-gray-400">No line items.</td></tr>
               )}
             </tbody>
-          </table>
+          </table></div>
         </div>
 
         {/* ── Totals ── */}
-        <div className="px-8 pb-6 flex justify-end">
+        <div className="px-4 sm:px-8 pb-6 flex justify-end">
           <div className="w-64 space-y-1.5">
             <div className="flex justify-between text-xs text-gray-500 py-1.5 border-b border-gray-100">
               <span>Subtotal</span><span className="font-medium text-gray-800">{fmt(subtotal, quote.currency)}</span>
@@ -265,7 +265,7 @@ function PrintPreview({ quote }: { quote: QuotationWithItems }) {
 
         {/* ── Terms / Notes ── */}
         {(quote.terms || quote.notes) && (
-          <div className={cn("px-8 pb-8 grid gap-4", quote.terms && quote.notes ? "grid-cols-2" : "grid-cols-1")}>
+          <div className={cn("px-4 sm:px-8 pb-8 grid gap-4", quote.terms && quote.notes ? "grid-cols-2" : "grid-cols-1")}>
             {quote.terms && (
               <div className="border border-gray-100 rounded-lg p-4">
                 <div className="text-[9px] font-bold text-purple-600 uppercase tracking-widest border-b border-purple-100 pb-2 mb-3">Terms & Conditions</div>
@@ -282,7 +282,7 @@ function PrintPreview({ quote }: { quote: QuotationWithItems }) {
         )}
 
         {/* ── Footer ── */}
-        <div className="px-8 py-3 bg-gray-50 border-t border-gray-100 flex justify-between items-center">
+        <div className="px-4 sm:px-8 py-3 bg-gray-50 border-t border-gray-100 flex justify-between items-center">
           <div className="flex items-center gap-2">
             <LogoMark className="w-5 h-5" />
             <span className="text-[10px] text-gray-400">The Web Start · thewebstart.in</span>
@@ -838,6 +838,59 @@ export function QuotationsManager() {
     { label: "Accepted", count: totalsByStatus.accepted ?? 0, value: quotations.filter(q => q.status === "accepted").reduce((s, q) => s + q.total, 0), color: "from-emerald-500/20 to-emerald-600/10", border: "border-emerald-500/20" },
   ];
 
+  const rowActions = (q: (typeof filtered)[number]) => (
+    <div className="flex flex-wrap items-center gap-1">
+      <button onClick={async () => { const d = await loadDetail(q.id); setSelected(d); setView("preview"); }}
+        title="Preview" className="p-1.5 text-gray-500 hover:text-cyan-400 transition-colors rounded-lg hover:bg-cyan-500/10">
+        <Eye className="w-4 h-4" />
+      </button>
+      <button onClick={() => handleDownload(q.id, q.quote_no)}
+        disabled={downloading === q.id}
+        title="Download PDF" className="p-1.5 text-gray-500 hover:text-emerald-400 disabled:opacity-50 transition-colors rounded-lg hover:bg-emerald-500/10">
+        {downloading === q.id
+          ? <div className="w-4 h-4 border-2 border-emerald-500/30 border-t-emerald-400 rounded-full animate-spin" />
+          : <Download className="w-4 h-4" />}
+      </button>
+      <button onClick={async () => { const d = await loadDetail(q.id); setSelected(d); setView("edit"); }}
+        title="Edit" className="p-1.5 text-gray-500 hover:text-purple-400 transition-colors rounded-lg hover:bg-purple-500/10">
+        <Edit2 className="w-4 h-4" />
+      </button>
+      {q.status === "draft" && (
+        <button onClick={() => handleStatus(q.id, "sent", true)}
+          title="Send quotation" className="p-1.5 text-gray-500 hover:text-blue-400 transition-colors rounded-lg hover:bg-blue-500/10">
+          <Send className="w-4 h-4" />
+        </button>
+      )}
+      {q.status === "sent" && (
+        <>
+          <button onClick={() => handleStatus(q.id, "accepted")}
+            title="Mark Accepted" className="p-1.5 text-gray-500 hover:text-emerald-400 transition-colors rounded-lg hover:bg-emerald-500/10">
+            <CheckCircle className="w-4 h-4" />
+          </button>
+          <button onClick={() => handleStatus(q.id, "rejected")}
+            title="Mark Rejected" className="p-1.5 text-gray-500 hover:text-red-400 transition-colors rounded-lg hover:bg-red-500/10">
+            <XCircle className="w-4 h-4" />
+          </button>
+        </>
+      )}
+      {q.status === "accepted" && !q.converted_invoice_id && (
+        <button onClick={() => handleConvert(q.id)}
+          title="Convert to Invoice" className="p-1.5 text-gray-500 hover:text-yellow-400 transition-colors rounded-lg hover:bg-yellow-500/10">
+          <ArrowRight className="w-4 h-4" />
+        </button>
+      )}
+      <button onClick={() => handleDuplicate(q.id)}
+        disabled={duplicating}
+        title="Duplicate quotation" className="p-1.5 text-gray-500 hover:text-indigo-400 disabled:opacity-50 transition-colors rounded-lg hover:bg-indigo-500/10">
+        <Copy className="w-4 h-4" />
+      </button>
+      <button onClick={() => handleDelete(q.id)}
+        title="Delete" className="p-1.5 text-gray-500 hover:text-red-400 transition-colors rounded-lg hover:bg-red-500/10">
+        <Trash2 className="w-4 h-4" />
+      </button>
+    </div>
+  );
+
   return (
     <div className="space-y-6">
       {/* Stats */}
@@ -853,11 +906,11 @@ export function QuotationsManager() {
 
       {/* Header */}
       <div className="flex flex-col sm:flex-row gap-4 items-start sm:items-center justify-between">
-        <div className="flex items-center gap-3 flex-1 flex-wrap">
-          <div className="relative">
+        <div className="flex items-center gap-3 flex-1 flex-wrap w-full">
+          <div className="relative w-full sm:w-auto">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500" />
             <input value={search} onChange={e => setSearch(e.target.value)} placeholder="Search quotations..."
-              className="pl-9 pr-4 py-2 bg-white/5 border border-white/10 rounded-xl text-sm text-white placeholder-gray-600 focus:outline-none focus:border-purple-500/50 transition-colors w-56" />
+              className="pl-9 pr-4 py-2 bg-white/5 border border-white/10 rounded-xl text-sm text-white placeholder-gray-600 focus:outline-none focus:border-purple-500/50 transition-colors w-full sm:w-56" />
           </div>
           <select value={statusFilter} onChange={e => setStatusFilter(e.target.value)}
             className="bg-[#0a0a1f] border border-white/10 rounded-xl px-3 py-2 text-sm text-gray-300 focus:outline-none focus:border-purple-500/50 transition-colors">
@@ -885,7 +938,24 @@ export function QuotationsManager() {
             <p className="text-sm">{search || statusFilter !== "all" ? "No quotations match your filter" : "No quotations yet. Create your first one."}</p>
           </div>
         ) : (
-          <div className="overflow-x-auto">
+          <>
+          <div className="md:hidden divide-y divide-white/[0.06]">
+            {filtered.map(q => (
+              <div key={q.id} className="p-4 space-y-2">
+                <div className="flex items-center justify-between gap-3">
+                  <span className="font-mono text-sm font-semibold text-purple-300">{q.quote_no}</span>
+                  <StatusBadge status={q.status} />
+                </div>
+                <div className="text-sm text-white font-medium break-words">{q.client_name}</div>
+                <div className="flex items-center justify-between gap-3">
+                  <span className="text-xs text-gray-500">Valid until {q.valid_until ?? "—"}</span>
+                  <span className="font-semibold text-white text-sm">{fmt(q.total, q.currency)}</span>
+                </div>
+                <div className="[&_button]:p-2.5">{rowActions(q)}</div>
+              </div>
+            ))}
+          </div>
+          <div className="hidden md:block overflow-x-auto">
             <table className="w-full">
               <thead>
                 <tr className="border-b border-white/[0.06]">
@@ -913,62 +983,14 @@ export function QuotationsManager() {
                       <StatusBadge status={q.status} />
                     </td>
                     <td className="px-4 py-3">
-                      <div className="flex items-center gap-1">
-                        <button onClick={async () => { const d = await loadDetail(q.id); setSelected(d); setView("preview"); }}
-                          title="Preview" className="p-1.5 text-gray-500 hover:text-cyan-400 transition-colors rounded-lg hover:bg-cyan-500/10">
-                          <Eye className="w-4 h-4" />
-                        </button>
-                        <button onClick={() => handleDownload(q.id, q.quote_no)}
-                          disabled={downloading === q.id}
-                          title="Download PDF" className="p-1.5 text-gray-500 hover:text-emerald-400 disabled:opacity-50 transition-colors rounded-lg hover:bg-emerald-500/10">
-                          {downloading === q.id
-                            ? <div className="w-4 h-4 border-2 border-emerald-500/30 border-t-emerald-400 rounded-full animate-spin" />
-                            : <Download className="w-4 h-4" />}
-                        </button>
-                        <button onClick={async () => { const d = await loadDetail(q.id); setSelected(d); setView("edit"); }}
-                          title="Edit" className="p-1.5 text-gray-500 hover:text-purple-400 transition-colors rounded-lg hover:bg-purple-500/10">
-                          <Edit2 className="w-4 h-4" />
-                        </button>
-                        {q.status === "draft" && (
-                          <button onClick={() => handleStatus(q.id, "sent", true)}
-                            title="Send quotation" className="p-1.5 text-gray-500 hover:text-blue-400 transition-colors rounded-lg hover:bg-blue-500/10">
-                            <Send className="w-4 h-4" />
-                          </button>
-                        )}
-                        {q.status === "sent" && (
-                          <>
-                            <button onClick={() => handleStatus(q.id, "accepted")}
-                              title="Mark Accepted" className="p-1.5 text-gray-500 hover:text-emerald-400 transition-colors rounded-lg hover:bg-emerald-500/10">
-                              <CheckCircle className="w-4 h-4" />
-                            </button>
-                            <button onClick={() => handleStatus(q.id, "rejected")}
-                              title="Mark Rejected" className="p-1.5 text-gray-500 hover:text-red-400 transition-colors rounded-lg hover:bg-red-500/10">
-                              <XCircle className="w-4 h-4" />
-                            </button>
-                          </>
-                        )}
-                        {q.status === "accepted" && !q.converted_invoice_id && (
-                          <button onClick={() => handleConvert(q.id)}
-                            title="Convert to Invoice" className="p-1.5 text-gray-500 hover:text-yellow-400 transition-colors rounded-lg hover:bg-yellow-500/10">
-                            <ArrowRight className="w-4 h-4" />
-                          </button>
-                        )}
-                        <button onClick={() => handleDuplicate(q.id)}
-                          disabled={duplicating}
-                          title="Duplicate quotation" className="p-1.5 text-gray-500 hover:text-indigo-400 disabled:opacity-50 transition-colors rounded-lg hover:bg-indigo-500/10">
-                          <Copy className="w-4 h-4" />
-                        </button>
-                        <button onClick={() => handleDelete(q.id)}
-                          title="Delete" className="p-1.5 text-gray-500 hover:text-red-400 transition-colors rounded-lg hover:bg-red-500/10">
-                          <Trash2 className="w-4 h-4" />
-                        </button>
-                      </div>
+                      {rowActions(q)}
                     </td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
+          </>
         )}
       </div>
     </div>

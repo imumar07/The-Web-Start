@@ -23,11 +23,11 @@ export default function ClientProjectDetailPage() {
   if (!project) return <div className="p-8 text-gray-600">Loading…</div>;
 
   return (
-    <div className="p-6 lg:p-8 max-w-[1000px] mx-auto space-y-6">
+    <div className="p-4 sm:p-6 lg:p-8 max-w-[1000px] mx-auto space-y-6">
       <Link href="/dashboard/projects" className="text-purple-600 text-sm">← Back to projects</Link>
-      <div className="flex items-start justify-between gap-3">
+      <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h1 className="font-display font-bold text-3xl text-gray-900">{project.title}</h1>
+          <h1 className="font-display font-bold text-2xl sm:text-3xl text-gray-900">{project.title}</h1>
           <p className="text-gray-500 text-sm mt-1">{project.service_type}</p>
         </div>
         <StatusBadge light status={project.status} />

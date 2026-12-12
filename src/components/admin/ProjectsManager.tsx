@@ -43,6 +43,7 @@ export function ProjectsManager() {
   const [clients, setClients] = useState<{ id: number; name: string }[]>([]);
   const [loading, setLoading] = useState(true);
   const [view, setView] = useState<View>("kanban");
+  const [mobileCol, setMobileCol] = useState("active");
   const [showForm, setShowForm] = useState(false);
   const [editing, setEditing] = useState<ProjectWithClient | null>(null);
   const [deleting, setDeleting] = useState<ProjectWithClient | null>(null);
@@ -130,8 +131,8 @@ export function ProjectsManager() {
   ];
 
   return (
-    <div className="p-6 lg:p-8 max-w-[1400px]">
-      <div className="flex items-center justify-between mb-8">
+    <div className="p-4 sm:p-6 lg:p-8 max-w-[1400px]">
+      <div className="flex flex-wrap items-center justify-between gap-3 mb-8">
         <div>
           <h1 className="font-display font-bold text-2xl text-white mb-1">Projects</h1>
           <p className="text-gray-500 text-sm">{projects.length} total projects</p>
@@ -152,13 +153,23 @@ export function ProjectsManager() {
 
       {/* Kanban View */}
       {view === "kanban" && (
-        <div className="overflow-x-auto pb-4">
+        <div className="md:overflow-x-auto pb-4">
+          <div className="flex flex-wrap gap-2 mb-4 md:hidden">
+            {KANBAN_COLS.map(col => (
+              <button key={col.id} onClick={() => setMobileCol(col.id)} aria-pressed={mobileCol === col.id}
+                className={`flex items-center gap-2 rounded-xl border px-3 py-2 text-sm ${mobileCol === col.id ? "border-purple-500/50 bg-purple-500/20 text-white" : "border-white/10 text-gray-400"}`}>
+                <span className="w-2 h-2 rounded-full" style={{ background: col.color }} />
+                {col.label}
+                <span className="text-xs text-gray-500">{projects.filter(p => p.status === col.id).length}</span>
+              </button>
+            ))}
+          </div>
           <div className="flex gap-3">
             {KANBAN_COLS.map(col => {
               const colProjects = projects.filter(p => p.status === col.id);
               return (
-                <div key={col.id} className="flex-1 min-w-[180px]">
-                  <div className="flex items-center gap-2 mb-3">
+                <div key={col.id} className={`flex-1 min-w-0 md:min-w-[180px] ${col.id === mobileCol ? "" : "hidden md:block"}`}>
+                  <div className="hidden md:flex items-center gap-2 mb-3">
                     <div className="w-2 h-2 rounded-full" style={{ background: col.color }} />
                     <span className="text-xs font-semibold text-gray-400 uppercase tracking-wider">{col.label}</span>
                     <span className="ml-auto text-xs text-gray-600 bg-white/5 px-1.5 py-0.5 rounded">{colProjects.length}</span>
@@ -169,8 +180,8 @@ export function ProjectsManager() {
                         whileHover={{ scale: 1.01 }}>
                         <div className="flex items-start justify-between mb-2">
                           <span className="text-xs text-gray-600">{p.client_name}</span>
-                          <div className="flex gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
-                            <button onClick={() => openEdit(p)} className="p-1 text-gray-500 hover:text-white"><Pencil className="w-3 h-3" /></button>
+                          <div className="flex gap-1 md:opacity-0 md:group-hover:opacity-100 transition-opacity">
+                            <button onClick={() => openEdit(p)} aria-label="Edit project" className="p-2 -m-1 md:p-1 md:m-0 text-gray-500 hover:text-white"><Pencil className="w-3 h-3" /></button>
                           </div>
                         </div>
                         <p className="text-white text-sm font-medium mb-3 leading-snug break-words">{p.title}</p>
@@ -198,7 +209,7 @@ export function ProjectsManager() {
 
       {/* List View */}
       {view === "list" && (
-        <div className="glass rounded-2xl border border-white/[0.07] p-5">
+        <div className="glass rounded-2xl border border-white/[0.07] p-3 sm:p-5">
           <DataTable
             data={projects}
             columns={columns}
@@ -217,14 +228,14 @@ export function ProjectsManager() {
               onClick={() => setShowForm(false)} />
             <div className="fixed inset-0 z-[51] overflow-y-auto overscroll-contain touch-pan-y">
               <div className="flex min-h-full items-center justify-center p-4">
-              <m.div className="glass-strong rounded-2xl p-7 w-full max-w-4xl border border-white/15 shadow-glass-lg my-8 max-h-[90vh] overflow-y-auto overscroll-contain"
+              <m.div className="glass-strong rounded-2xl p-5 sm:p-7 w-full max-w-4xl border border-white/15 shadow-glass-lg my-8 max-h-[90vh] overflow-y-auto overscroll-contain"
                 initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.95 }}
                 transition={{ type: "spring", stiffness: 300, damping: 25 }}>
                 <h2 className="font-display font-bold text-white text-lg mb-6">
                   {editing ? "Edit Project" : "New Project"}
                 </h2>
                 <form onSubmit={handleSave}>
-                  <div className="grid grid-cols-2 gap-x-6 gap-y-4">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-4">
                     {/* Left column */}
                     <div className="space-y-4">
                       {!editing && <Select label="Client" options={clientOpts} value={form.client_id} onChange={e => setForm(f => ({ ...f, client_id: e.target.value }))} required />}

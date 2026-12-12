@@ -100,7 +100,7 @@ export function TestimonialsManager() {
 
   return (
     <div>
-      <div className="flex items-center justify-between mb-8">
+      <div className="flex flex-wrap items-center justify-between gap-3 mb-8">
         <div>
           <h1 className="font-display font-bold text-2xl text-white mb-1">Testimonials</h1>
           <p className="text-gray-500 text-sm">{items.length} testimonials</p>
@@ -108,7 +108,7 @@ export function TestimonialsManager() {
         <Button onClick={openNew} icon={<Plus className="w-4 h-4" />}>Add Testimonial</Button>
       </div>
 
-      <div className="glass rounded-2xl border border-white/[0.07] p-5">
+      <div className="glass rounded-2xl border border-white/[0.07] p-3 sm:p-5">
         <DataTable data={items} columns={columns} searchKeys={["author_name", "company", "content"]} loading={loading} emptyMessage="No testimonials yet." />
       </div>
 
@@ -118,7 +118,7 @@ export function TestimonialsManager() {
             <m.div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setShowForm(false)} />
             <div className="fixed inset-0 z-[51] overflow-y-auto overscroll-contain touch-pan-y">
               <div className="flex min-h-full items-center justify-center p-4">
-                <m.div className="glass-strong rounded-2xl p-7 w-full max-w-lg border border-white/15 shadow-glass-lg my-8 max-h-[90vh] overflow-y-auto overscroll-contain"
+                <m.div className="glass-strong rounded-2xl p-5 sm:p-7 w-full max-w-lg border border-white/15 shadow-glass-lg my-8 max-h-[90vh] overflow-y-auto overscroll-contain"
                   initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.9 }}
                   transition={{ type: "spring", stiffness: 300, damping: 25 }}>
                   <div className="flex items-center gap-3 mb-6">
@@ -128,17 +128,17 @@ export function TestimonialsManager() {
                     <h2 className="font-display font-bold text-white text-lg">{editing ? "Edit Testimonial" : "Add Testimonial"}</h2>
                   </div>
                   <form onSubmit={handleSave} className="space-y-4">
-                    <div className="grid grid-cols-2 gap-4">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <Input label="Author Name" value={form.author_name} onChange={e => set("author_name", e.target.value)} required placeholder="John Smith" />
                       <Input label="Role / Title" value={form.author_role} onChange={e => set("author_role", e.target.value)} required placeholder="CEO" />
                     </div>
-                    <div className="grid grid-cols-2 gap-4">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <Input label="Company" value={form.company} onChange={e => set("company", e.target.value)} placeholder="Acme Inc." />
                       <Select label="Rating" options={ratingOpts} value={form.rating} onChange={e => set("rating", e.target.value)} />
                     </div>
                     <Input label="Avatar URL (optional)" value={form.avatar_url} onChange={e => set("avatar_url", e.target.value)} placeholder="https://..." />
                     <Textarea label="Review Content" value={form.content} onChange={e => set("content", e.target.value)} required rows={4} placeholder="Write the testimonial here..." />
-                    <div className="grid grid-cols-2 gap-4">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <Select label="Service Tag" options={serviceOpts} value={form.service_tag} onChange={e => set("service_tag", e.target.value)} />
                       <Select label="Status" options={activeOpts} value={form.is_active} onChange={e => set("is_active", e.target.value)} />
                     </div>

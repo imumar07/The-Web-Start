@@ -26,22 +26,41 @@ export default function DashboardInvoicesPage() {
   }, []);
 
   return (
-    <div className="p-6 lg:p-8 max-w-[1200px] mx-auto">
+    <div className="p-4 sm:p-6 lg:p-8 max-w-[1200px] mx-auto">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between mb-8">
         <div>
-          <h1 className="font-display font-bold text-3xl text-gray-900">Invoices</h1>
+          <h1 className="font-display font-bold text-2xl sm:text-3xl text-gray-900">Invoices</h1>
           <p className="text-gray-500 text-sm">Track all invoices sent to your account and view payment details.</p>
         </div>
         <div className="text-right text-sm text-gray-600">{loading ? "Loading invoices..." : `${invoices.length} invoice${invoices.length === 1 ? "" : "s"}`}</div>
       </div>
 
-      <div className="bg-white shadow-sm rounded-3xl border border-gray-200 p-5">
+      <div className="bg-white shadow-sm rounded-3xl border border-gray-200 p-3 sm:p-5">
         {loading ? (
           <div className="py-20 text-center text-gray-600">Loading invoices…</div>
         ) : !invoices.length ? (
           <div className="py-20 text-center text-gray-600">No invoices found yet.</div>
         ) : (
-          <div className="overflow-hidden rounded-3xl border border-gray-200">
+          <>
+          <div className="md:hidden space-y-3">
+            {invoices.map(invoice => (
+              <Link key={invoice.id} href={`/dashboard/invoices/${invoice.id}`} className="block rounded-2xl border border-gray-200 p-4 active:bg-gray-50">
+                <div className="flex items-center justify-between gap-3">
+                  <span className="font-mono text-sm text-gray-900">{invoice.invoice_no}</span>
+                  <StatusBadge light status={invoice.status} />
+                </div>
+                <div className="text-xs text-gray-500 mt-1">{invoice.project_title ?? "General invoice"}</div>
+                <div className="flex items-end justify-between gap-3 mt-3">
+                  <div>
+                    <div className="text-base font-semibold text-gray-900">{invoice.currency} {invoice.total.toLocaleString()}</div>
+                    <div className="text-xs text-emerald-600">Paid {invoice.currency} {invoice.amount_paid.toLocaleString()}</div>
+                  </div>
+                  <div className="text-xs text-gray-500">Due {new Date(invoice.due_date).toLocaleDateString()}</div>
+                </div>
+              </Link>
+            ))}
+          </div>
+          <div className="hidden md:block overflow-x-auto rounded-3xl border border-gray-200">
             <table className="min-w-full text-left">
               <thead className="bg-gray-50 text-xs uppercase tracking-[0.12em] text-gray-500">
                 <tr>
@@ -76,6 +95,7 @@ export default function DashboardInvoicesPage() {
               </tbody>
             </table>
           </div>
+          </>
         )}
       </div>
     </div>

@@ -76,9 +76,9 @@ export default function NotificationsPage() {
   );
 
   return (
-    <div className="p-6 lg:p-8 max-w-3xl">
+    <div className="p-4 sm:p-6 lg:p-8 max-w-3xl">
       {/* Header */}
-      <div className="flex items-center justify-between mb-8">
+      <div className="flex flex-wrap items-center justify-between gap-3 mb-8">
         <div>
           <h1 className="font-display font-bold text-2xl text-white mb-1">Notifications</h1>
           <p className="text-gray-500 text-sm">
@@ -139,7 +139,7 @@ export default function NotificationsPage() {
               </div>
 
               {/* Actions */}
-              <div className="flex items-center gap-1 flex-shrink-0 opacity-0 group-hover:opacity-100 transition-opacity">
+              <div className="flex items-center gap-1 flex-shrink-0 md:opacity-0 md:group-hover:opacity-100 transition-opacity">
                 {n.link && (
                   <Link href={n.link}
                     className="p-1.5 rounded-lg text-gray-500 hover:text-white hover:bg-white/5 transition-colors">

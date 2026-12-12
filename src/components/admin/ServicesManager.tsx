@@ -106,7 +106,7 @@ export function ServicesManager() {
             <m.div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setShowForm(false)} />
             <div className="fixed inset-0 z-[51] overflow-y-auto overscroll-contain touch-pan-y">
               <div className="flex min-h-full items-center justify-center p-4">
-                <m.div className="glass-strong rounded-2xl p-7 w-full max-w-lg border border-white/15 shadow-glass-lg my-8 max-h-[90vh] overflow-y-auto overscroll-contain"
+                <m.div className="glass-strong rounded-2xl p-5 sm:p-7 w-full max-w-lg border border-white/15 shadow-glass-lg my-8 max-h-[90vh] overflow-y-auto overscroll-contain"
                   initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.9 }}
                   transition={{ type: "spring", stiffness: 300, damping: 25 }}>
                   <div className="flex items-center gap-3 mb-6">
@@ -119,7 +119,7 @@ export function ServicesManager() {
                     <Input label="Service Title" value={form.title} onChange={e => set("title", e.target.value)} required />
                     <Input label="Tagline" value={form.tagline} onChange={e => set("tagline", e.target.value)} required placeholder="Short catchy tagline" />
                     <Textarea label="Description" value={form.description} onChange={e => set("description", e.target.value)} required rows={3} />
-                    <div className="grid grid-cols-2 gap-4">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <Input label="Icon Name (Lucide)" value={form.icon_name} onChange={e => set("icon_name", e.target.value)} placeholder="Code2, Globe, Palette…" />
                       <Input label="Sort Order" type="number" value={form.sort_order} onChange={e => set("sort_order", e.target.value)} />
                     </div>

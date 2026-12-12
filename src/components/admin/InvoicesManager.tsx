@@ -125,8 +125,8 @@ export function InvoicesManager() {
   ];
 
   return (
-    <div className="p-6 lg:p-8 max-w-[1400px]">
-      <div className="flex items-center justify-between mb-8">
+    <div className="p-4 sm:p-6 lg:p-8 max-w-[1400px]">
+      <div className="flex flex-wrap items-center justify-between gap-3 mb-8">
         <div>
           <h1 className="font-display font-bold text-2xl text-white mb-1">Invoices</h1>
           <p className="text-gray-500 text-sm">{invoices.length} invoices</p>
@@ -134,7 +134,7 @@ export function InvoicesManager() {
         <Button onClick={() => { setLines([emptyLine()]); setShowForm(true); }} icon={<Plus className="w-4 h-4" />}>New Invoice</Button>
       </div>
 
-      <div className="glass rounded-2xl border border-white/[0.07] p-5">
+      <div className="glass rounded-2xl border border-white/[0.07] p-3 sm:p-5">
         <DataTable data={invoices} columns={columns}
           searchKeys={["invoice_no","client_name"]} loading={loading} />
       </div>
@@ -144,12 +144,12 @@ export function InvoicesManager() {
         {showForm && (
           <>
             <m.div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setShowForm(false)} />
-            <div className="fixed inset-0 z-50 flex items-center justify-center p-4 overflow-y-auto">
-              <m.div className="glass-strong rounded-2xl p-7 w-full max-w-2xl border border-white/15 shadow-glass-lg my-8"
+            <div className="fixed inset-0 z-50 flex items-start sm:items-center justify-center p-4 overflow-y-auto">
+              <m.div className="glass-strong rounded-2xl p-5 sm:p-7 w-full max-w-2xl border border-white/15 shadow-glass-lg my-8"
                 initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.95 }}>
                 <h2 className="font-display font-bold text-white text-xl mb-6">Create Invoice</h2>
                 <form onSubmit={handleCreate} className="space-y-4">
-                  <div className="grid grid-cols-2 gap-4">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <Select label="Client" options={clientOpts} value={form.client_id} onChange={e => setForm(f => ({ ...f, client_id: e.target.value }))} required />
                     <Input label="Due Date" type="date" value={form.due_date} onChange={e => setForm(f => ({ ...f, due_date: e.target.value }))} required />
                   </div>
@@ -160,11 +160,11 @@ export function InvoicesManager() {
                     <div className="space-y-2">
                       {lines.map((line, i) => (
                         <div key={i} className="grid grid-cols-12 gap-2 items-center">
-                          <input className="col-span-5 glass rounded-lg px-3 py-2 text-sm text-white placeholder-gray-500 border border-white/10 focus:border-purple-500/50 focus:outline-none"
+                          <input className="col-span-12 sm:col-span-5 min-w-0 glass rounded-lg px-3 py-2 text-sm text-white placeholder-gray-500 border border-white/10 focus:border-purple-500/50 focus:outline-none"
                             placeholder="Description" value={line.description} onChange={e => updateLine(i, "description", e.target.value)} required />
-                          <input className="col-span-2 glass rounded-lg px-3 py-2 text-sm text-white border border-white/10 focus:border-purple-500/50 focus:outline-none" type="number" placeholder="Qty" value={line.quantity} onChange={e => updateLine(i, "quantity", e.target.value)} min="0.1" step="0.1" />
-                          <input className="col-span-2 glass rounded-lg px-3 py-2 text-sm text-white border border-white/10 focus:border-purple-500/50 focus:outline-none" type="number" placeholder="Rate" value={line.unit_price || ""} onChange={e => updateLine(i, "unit_price", e.target.value)} min="0" />
-                          <div className="col-span-2 text-right text-sm text-gray-400 font-mono">₹{line.amount.toLocaleString()}</div>
+                          <input className="col-span-4 sm:col-span-2 min-w-0 glass rounded-lg px-3 py-2 text-sm text-white border border-white/10 focus:border-purple-500/50 focus:outline-none" type="number" placeholder="Qty" value={line.quantity} onChange={e => updateLine(i, "quantity", e.target.value)} min="0.1" step="0.1" />
+                          <input className="col-span-4 sm:col-span-2 min-w-0 glass rounded-lg px-3 py-2 text-sm text-white border border-white/10 focus:border-purple-500/50 focus:outline-none" type="number" placeholder="Rate" value={line.unit_price || ""} onChange={e => updateLine(i, "unit_price", e.target.value)} min="0" />
+                          <div className="col-span-3 sm:col-span-2 text-right text-sm text-gray-400 font-mono">₹{line.amount.toLocaleString()}</div>
                           {lines.length > 1 && <button type="button" onClick={() => setLines(ls => ls.filter((_, idx) => idx !== i))} className="col-span-1 flex justify-center text-gray-600 hover:text-red-400 transition-colors"><X className="w-4 h-4" /></button>}
                         </div>
                       ))}
@@ -172,7 +172,7 @@ export function InvoicesManager() {
                     <button type="button" onClick={() => setLines(ls => [...ls, emptyLine()])} className="mt-2 text-xs text-purple-400 hover:text-purple-300 transition-colors">+ Add line item</button>
                   </div>
 
-                  <div className="grid grid-cols-3 gap-4">
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                     <Input label="Tax Rate (%)" type="number" value={form.tax_rate} onChange={e => setForm(f => ({ ...f, tax_rate: e.target.value }))} min="0" max="100" />
                     <Input label="Discount (₹)" type="number" value={form.discount} onChange={e => setForm(f => ({ ...f, discount: e.target.value }))} min="0" />
                     <div className="glass rounded-xl p-4 border border-white/10">
@@ -197,11 +197,11 @@ export function InvoicesManager() {
         {viewInvoice && (
           <>
             <m.div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setViewInvoice(null)} />
-            <div className="fixed inset-0 z-50 flex items-center justify-center p-4 overflow-y-auto">
+            <div className="fixed inset-0 z-50 flex items-start sm:items-center justify-center p-4 overflow-y-auto">
               <m.div className="bg-white rounded-2xl w-full max-w-2xl shadow-2xl my-8 overflow-hidden"
                 initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.95 }}>
                 {/* Print-friendly invoice */}
-                <div className="p-8 text-gray-900">
+                <div className="p-4 sm:p-8 text-gray-900">
                   <div className="flex items-start justify-between mb-8">
                     <div>
                       <h1 className="text-2xl font-black text-purple-700 mb-1">The Web Start</h1>
@@ -225,14 +225,14 @@ export function InvoicesManager() {
                       <div className="mt-2"><span className={`px-2 py-1 rounded text-xs font-bold uppercase ${viewInvoice.status === "paid" ? "bg-green-100 text-green-700" : viewInvoice.status === "partial" ? "bg-amber-100 text-amber-700" : "bg-slate-100 text-slate-700"}`}>{viewInvoice.status}</span></div>
                     </div>
                   </div>
-                  <table className="w-full mb-6">
+                  <div className="overflow-x-auto"><table className="w-full mb-6">
                     <thead><tr className="border-b-2 border-purple-100"><th className="text-left py-2 text-xs font-semibold text-gray-500 uppercase">Description</th><th className="text-right py-2 text-xs font-semibold text-gray-500 uppercase w-16">Qty</th><th className="text-right py-2 text-xs font-semibold text-gray-500 uppercase w-24">Rate</th><th className="text-right py-2 text-xs font-semibold text-gray-500 uppercase w-24">Amount</th></tr></thead>
                     <tbody>
                       {(viewInvoice.items ?? []).map((item, i) => (
                         <tr key={i} className="border-b border-gray-100"><td className="py-3 text-sm text-gray-700">{item.description}</td><td className="py-3 text-sm text-gray-600 text-right">{item.quantity}</td><td className="py-3 text-sm text-gray-600 text-right">₹{item.unit_price.toLocaleString()}</td><td className="py-3 text-sm font-medium text-gray-800 text-right">₹{item.amount.toLocaleString()}</td></tr>
                       ))}
                     </tbody>
-                  </table>
+                  </table></div>
                   <div className="flex justify-end">
                     <div className="w-full max-w-md space-y-3 rounded-2xl border border-gray-200 bg-gray-50 p-4">
                       <div className="grid grid-cols-2 gap-3 text-sm text-gray-600">
@@ -291,7 +291,7 @@ export function InvoicesManager() {
           <>
             <m.div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setShowPayment(null)} />
             <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-              <m.div className="glass-strong rounded-2xl p-7 w-full max-w-md border border-white/15 shadow-glass-lg"
+              <m.div className="glass-strong rounded-2xl p-5 sm:p-7 w-full max-w-md border border-white/15 shadow-glass-lg"
                 initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.9 }}>
                 <h2 className="font-display font-bold text-white text-lg mb-1">Record Payment</h2>
                 <p className="text-gray-500 text-sm mb-6">{showPayment.invoice_no} · Balance: {showPayment.currency} {(showPayment.total - showPayment.amount_paid).toLocaleString()}</p>

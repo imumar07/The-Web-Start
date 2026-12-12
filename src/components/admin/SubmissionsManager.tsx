@@ -57,7 +57,7 @@ export function SubmissionsManager() {
   ];
 
   return (
-    <div className="p-6 lg:p-8 max-w-[1400px]">
+    <div className="p-4 sm:p-6 lg:p-8 max-w-[1400px]">
       <div className="mb-8">
         <h1 className="font-display font-bold text-2xl text-white mb-1">Submissions</h1>
         <p className="text-gray-500 text-sm">{contacts.filter(c => c.status === "new").length} new contacts · {inquiries.filter(i => i.status === "new").length} new inquiries</p>
@@ -75,7 +75,7 @@ export function SubmissionsManager() {
         ))}
       </div>
 
-      <div className="glass rounded-2xl border border-white/[0.07] p-5">
+      <div className="glass rounded-2xl border border-white/[0.07] p-3 sm:p-5">
         {tab === "contact" ? (
           <DataTable data={contacts} columns={contactCols}
             searchKeys={["name","email","subject"]} loading={loading} emptyMessage="No contact submissions yet." />

@@ -28,8 +28,8 @@ export function PaymentsManager() {
   ];
 
   return (
-    <div className="p-6 lg:p-8 max-w-[1400px]">
-      <div className="flex items-center justify-between mb-8">
+    <div className="p-4 sm:p-6 lg:p-8 max-w-[1400px]">
+      <div className="flex flex-wrap items-center justify-between gap-3 mb-8">
         <div>
           <h1 className="font-display font-bold text-2xl text-white mb-1">Payments</h1>
           <p className="text-gray-500 text-sm">Total collected: <span className="text-emerald-400 font-semibold">₹{totalRevenue.toLocaleString()}</span></p>
@@ -39,7 +39,7 @@ export function PaymentsManager() {
           <span className="text-white text-sm font-semibold">{payments.length} transactions</span>
         </div>
       </div>
-      <div className="glass rounded-2xl border border-white/[0.07] p-5">
+      <div className="glass rounded-2xl border border-white/[0.07] p-3 sm:p-5">
         <DataTable data={payments} columns={columns}
           searchKeys={["client_name","invoice_no","reference_no"]} loading={loading} emptyMessage="No payments recorded yet." />
       </div>

@@ -166,10 +166,10 @@ function InvoiceDetailContent() {
   const canPay  = invoice && !["paid", "cancelled", "draft"].includes(invoice.status) && balance > 0;
 
   return (
-    <div className="p-6 lg:p-8 max-w-[1200px] mx-auto">
+    <div className="p-4 sm:p-6 lg:p-8 max-w-[1200px] mx-auto">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between mb-6">
         <div>
-          <h1 className="font-display font-bold text-3xl text-gray-900">Invoice details</h1>
+          <h1 className="font-display font-bold text-2xl sm:text-3xl text-gray-900">Invoice details</h1>
           <p className="text-gray-500 text-sm">Review items, payment status and payment history.</p>
         </div>
         <Link href="/dashboard/invoices"
@@ -180,7 +180,7 @@ function InvoiceDetailContent() {
 
       <Suspense fallback={null}><PaymentBanner /></Suspense>
 
-      <div className="bg-white shadow-sm rounded-3xl border border-gray-200 p-6">
+      <div className="bg-white shadow-sm rounded-3xl border border-gray-200 p-3 sm:p-6">
         {loading ? (
           <div className="py-20 text-center text-gray-600">Loading invoice details…</div>
         ) : !invoice ? (
@@ -253,7 +253,7 @@ function InvoiceDetailContent() {
             </div>
 
             {/* Line items */}
-            <div className="rounded-3xl border border-gray-200 bg-gray-50 p-6">
+            <div className="rounded-3xl border border-gray-200 bg-gray-50 p-4 sm:p-6">
               <div className="mb-4 flex items-center justify-between gap-4">
                 <div>
                   <h2 className="text-lg font-semibold text-gray-900">Invoice items</h2>
@@ -261,7 +261,18 @@ function InvoiceDetailContent() {
                 </div>
                 <div className="text-sm text-gray-600">{invoice.items.length} line item{invoice.items.length === 1 ? "" : "s"}</div>
               </div>
-              <div className="overflow-hidden rounded-3xl border border-gray-200">
+              <ul className="md:hidden divide-y divide-gray-200 rounded-2xl border border-gray-200 bg-white">
+                {invoice.items.map(item => (
+                  <li key={item.id} className="p-3 text-sm">
+                    <div className="text-gray-900 break-words">{item.description}</div>
+                    <div className="flex justify-between gap-3 mt-1 text-gray-500">
+                      <span>{item.quantity} × {invoice.currency} {item.unit_price.toLocaleString()}</span>
+                      <span className="font-semibold text-gray-900">{invoice.currency} {item.amount.toLocaleString()}</span>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+              <div className="hidden md:block overflow-x-auto rounded-3xl border border-gray-200">
                 <table className="min-w-full text-left text-sm text-gray-700">
                   <thead className="bg-gray-50 text-xs uppercase tracking-[0.18em] text-gray-500">
                     <tr>
@@ -290,7 +301,7 @@ function InvoiceDetailContent() {
             </div>
 
             {/* Payment history */}
-            <div className="rounded-3xl border border-gray-200 bg-gray-50 p-6">
+            <div className="rounded-3xl border border-gray-200 bg-gray-50 p-4 sm:p-6">
               <div className="mb-4 flex items-center justify-between gap-4">
                 <div>
                   <h2 className="text-lg font-semibold text-gray-900">Payment history</h2>

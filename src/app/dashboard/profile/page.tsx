@@ -36,8 +36,8 @@ export default function ClientProfilePage() {
   };
 
   return (
-    <div className="p-6 lg:p-8 max-w-[600px] mx-auto">
-      <h1 className="font-display font-bold text-3xl text-gray-900 mb-8">Profile</h1>
+    <div className="p-4 sm:p-6 lg:p-8 max-w-[600px] mx-auto">
+      <h1 className="font-display font-bold text-2xl sm:text-3xl text-gray-900 mb-8">Profile</h1>
       {!client ? <div className="text-gray-600">{msg?.text ?? "Loading…"}</div> : (
         <form onSubmit={submit} className="bg-white shadow-sm rounded-2xl border border-gray-200 p-6 space-y-4">
           <div className="text-sm text-gray-500">Signed in as <span className="text-gray-700">{client.email}</span></div>

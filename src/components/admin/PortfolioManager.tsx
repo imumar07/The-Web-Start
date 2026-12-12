@@ -128,7 +128,7 @@ export function PortfolioManager() {
 
   return (
     <div>
-      <div className="flex items-center justify-between mb-8">
+      <div className="flex flex-wrap items-center justify-between gap-3 mb-8">
         <div>
           <h1 className="font-display font-bold text-2xl text-white mb-1">Portfolio</h1>
           <p className="text-gray-500 text-sm">{items.length} projects</p>
@@ -136,7 +136,7 @@ export function PortfolioManager() {
         <Button onClick={openNew} icon={<Plus className="w-4 h-4" />}>Add Project</Button>
       </div>
 
-      <div className="glass rounded-2xl border border-white/[0.07] p-5">
+      <div className="glass rounded-2xl border border-white/[0.07] p-3 sm:p-5">
         <DataTable data={items} columns={columns} searchKeys={["title", "client", "category"]} loading={loading} emptyMessage="No portfolio items yet." />
       </div>
 
@@ -146,7 +146,7 @@ export function PortfolioManager() {
             <m.div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setShowForm(false)} />
             <div className="fixed inset-0 z-[51] overflow-y-auto overscroll-contain touch-pan-y">
               <div className="flex min-h-full items-center justify-center p-4">
-                <m.div className="glass-strong rounded-2xl p-7 w-full max-w-lg border border-white/15 shadow-glass-lg my-8 max-h-[90vh] overflow-y-auto overscroll-contain"
+                <m.div className="glass-strong rounded-2xl p-5 sm:p-7 w-full max-w-lg border border-white/15 shadow-glass-lg my-8 max-h-[90vh] overflow-y-auto overscroll-contain"
                   initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.9 }}
                   transition={{ type: "spring", stiffness: 300, damping: 25 }}>
                   <div className="flex items-center gap-3 mb-6">
@@ -156,22 +156,22 @@ export function PortfolioManager() {
                     <h2 className="font-display font-bold text-white text-lg">{editing ? "Edit Project" : "Add Portfolio Project"}</h2>
                   </div>
                   <form onSubmit={handleSave} className="space-y-4">
-                    <div className="grid grid-cols-2 gap-4">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <Input label="Project Title" value={form.title} onChange={e => { set("title", e.target.value); if (!editing) set("slug", toSlug(e.target.value)); }} required placeholder="My Awesome Project" />
                       <Input label="Slug (URL)" value={form.slug} onChange={e => set("slug", toSlug(e.target.value))} required placeholder="my-awesome-project" />
                     </div>
-                    <div className="grid grid-cols-2 gap-4">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <Input label="Client Name" value={form.client} onChange={e => set("client", e.target.value)} required placeholder="Client Co." />
                       <Select label="Category" options={categoryOpts} value={form.category} onChange={e => set("category", e.target.value)} />
                     </div>
                     <Input label="Cover Image URL" value={form.cover_url} onChange={e => set("cover_url", e.target.value)} required placeholder="https://cdn.thewebstart.in/..." />
                     <Input label="Summary (one line)" value={form.summary} onChange={e => set("summary", e.target.value)} required placeholder="A brief one-line summary" />
                     <Textarea label="Full Description" value={form.description} onChange={e => set("description", e.target.value)} required rows={3} placeholder="Detailed description of the project..." />
-                    <div className="grid grid-cols-2 gap-4">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <Input label="Live URL" value={form.live_url} onChange={e => set("live_url", e.target.value)} placeholder="https://example.com" />
                       <Input label="GitHub URL" value={form.github_url} onChange={e => set("github_url", e.target.value)} placeholder="https://github.com/..." />
                     </div>
-                    <div className="grid grid-cols-3 gap-4">
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                       <Input label="Year" type="number" value={form.year} onChange={e => set("year", e.target.value)} placeholder="2025" />
                       <Select label="Featured?" options={boolOpts} value={form.featured} onChange={e => set("featured", e.target.value)} />
                       <Select label="Published?" options={boolOpts} value={form.is_published} onChange={e => set("is_published", e.target.value)} />
