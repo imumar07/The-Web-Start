@@ -59,7 +59,7 @@ export default function ClientReferralsPage() {
                       <td className="px-4 py-3 text-gray-900">{r.referred_name}</td>
                       <td className="px-4 py-3 text-gray-600">{new Date(r.referral_date).toLocaleDateString()}</td>
                       <td className="px-4 py-3 font-semibold text-gray-900">{inr(r.commission_amount)}</td>
-                      <td className="px-4 py-3"><StatusBadge status={r.status} /></td>
+                      <td className="px-4 py-3"><StatusBadge light status={r.status} /></td>
                       <td className="px-4 py-3 text-gray-600">{r.paid_date ? new Date(r.paid_date).toLocaleDateString() : "—"}</td>
                     </tr>
                   ))}

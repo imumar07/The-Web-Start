@@ -192,7 +192,7 @@ function InvoiceDetailContent() {
               <div className="space-y-4">
                 <div className="flex flex-wrap items-center gap-3">
                   <span className="font-mono text-sm text-purple-600">{invoice.invoice_no}</span>
-                  <StatusBadge status={invoice.status} />
+                  <StatusBadge light status={invoice.status} />
                 </div>
                 <div className="text-gray-600 text-sm">{invoice.project_title ?? "General invoice"}</div>
                 <div className="grid gap-2 sm:grid-cols-3">

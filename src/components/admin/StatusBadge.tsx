@@ -35,10 +35,22 @@ const statusConfig: Record<string, { label: string; class: string }> = {
   inactive:  { label: "Inactive",  class: "bg-gray-500/15 text-gray-400 border-gray-500/30" },
 };
 
-export function StatusBadge({ status, className }: { status: string; className?: string }) {
+// Readable variants for the light client portal, keyed by the colour used above
+const lightClass: Record<string, string> = {
+  gray:    "bg-gray-100 text-gray-700 border-gray-200",
+  blue:    "bg-blue-50 text-blue-700 border-blue-200",
+  cyan:    "bg-cyan-50 text-cyan-700 border-cyan-200",
+  emerald: "bg-emerald-50 text-emerald-700 border-emerald-200",
+  yellow:  "bg-amber-50 text-amber-700 border-amber-200",
+  orange:  "bg-orange-50 text-orange-700 border-orange-200",
+  red:     "bg-red-50 text-red-700 border-red-200",
+  purple:  "bg-purple-50 text-purple-700 border-purple-200",
+};
+
+export function StatusBadge({ status, className, light }: { status: string; className?: string; light?: boolean }) {
   const cfg = statusConfig[status] ?? { label: status, class: "bg-gray-500/15 text-gray-400 border-gray-500/30" };
   return (
-    <span className={cn("inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium border", cfg.class, className)}>
+    <span className={cn("inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium border", light ? lightClass[cfg.class.match(/bg-(\w+)-/)?.[1] ?? "gray"] : cfg.class, className)}>
       {cfg.label}
     </span>
   );

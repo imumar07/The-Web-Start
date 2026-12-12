@@ -30,7 +30,7 @@ export default function ClientProjectDetailPage() {
           <h1 className="font-display font-bold text-3xl text-gray-900">{project.title}</h1>
           <p className="text-gray-500 text-sm mt-1">{project.service_type}</p>
         </div>
-        <StatusBadge status={project.status} />
+        <StatusBadge light status={project.status} />
       </div>
       {project.description && <p className="text-gray-700 text-sm">{project.description}</p>}
 

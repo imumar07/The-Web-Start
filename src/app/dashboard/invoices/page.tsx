@@ -61,7 +61,7 @@ export default function DashboardInvoicesPage() {
                       <div className="text-xs text-gray-500">{invoice.project_title ?? "General invoice"}</div>
                     </td>
                     <td className="px-4 py-4">
-                      <StatusBadge status={invoice.status} />
+                      <StatusBadge light status={invoice.status} />
                     </td>
                     <td className="px-4 py-4 text-sm font-semibold text-gray-900">{invoice.currency} {invoice.total.toLocaleString()}</td>
                     <td className="px-4 py-4 text-sm text-emerald-600">{invoice.currency} {invoice.amount_paid.toLocaleString()}</td>

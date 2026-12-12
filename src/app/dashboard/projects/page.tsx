@@ -29,7 +29,7 @@ export default function ClientProjectsPage() {
                 <div className="text-gray-900 font-semibold">{p.title}</div>
                 <div className="text-xs text-gray-500 mt-0.5">{p.service_type}</div>
               </div>
-              <StatusBadge status={p.status} />
+              <StatusBadge light status={p.status} />
             </div>
             <div className="flex items-center gap-3 mt-4">
               <div className="flex-1 h-1.5 rounded-full bg-gray-200 overflow-hidden">

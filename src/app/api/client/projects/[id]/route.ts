@@ -1,6 +1,7 @@
 import { NextRequest } from "next/server";
 import { getDB, ok, err, getClientId } from "@/lib/api-helpers";
 import { getProjectById, getProjectMilestones, getProjectFiles } from "@/lib/db-dashboard";
+import { hideInternalNotes } from "@/lib/client-safe";
 
 
 export async function GET(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
@@ -13,6 +14,6 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
       getProjectMilestones(db, Number(id)),
       getProjectFiles(db, Number(id)),
     ]);
-    return ok({ ...project, milestones, files });
+    return ok({ ...hideInternalNotes(project), milestones, files });
   } catch { return err("Failed", 500); }
 }

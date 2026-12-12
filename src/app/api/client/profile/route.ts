@@ -1,6 +1,7 @@
 import { NextRequest } from "next/server";
 import { getDB, ok, err, getClientId } from "@/lib/api-helpers";
 import { getClientById, updateClient } from "@/lib/db-dashboard";
+import { hideInternalNotes } from "@/lib/client-safe";
 import { z } from "zod";
 
 
@@ -17,7 +18,7 @@ export async function GET(request: NextRequest) {
   try {
     const client = await getClientById(getDB(), getClientId(request));
     if (!client) return err("Not found", 404);
-    return ok(client);
+    return ok(hideInternalNotes(client));
   } catch { return err("Failed", 500); }
 }
 
