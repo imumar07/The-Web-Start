@@ -153,11 +153,11 @@ export function ProjectsManager() {
       {/* Kanban View */}
       {view === "kanban" && (
         <div className="overflow-x-auto pb-4">
-          <div className="flex gap-4 min-w-max">
+          <div className="flex gap-3">
             {KANBAN_COLS.map(col => {
               const colProjects = projects.filter(p => p.status === col.id);
               return (
-                <div key={col.id} className="w-72">
+                <div key={col.id} className="flex-1 min-w-[180px]">
                   <div className="flex items-center gap-2 mb-3">
                     <div className="w-2 h-2 rounded-full" style={{ background: col.color }} />
                     <span className="text-xs font-semibold text-gray-400 uppercase tracking-wider">{col.label}</span>
@@ -165,7 +165,7 @@ export function ProjectsManager() {
                   </div>
                   <div className="space-y-3 min-h-32">
                     {colProjects.map(p => (
-                      <m.div key={p.id} layout className="glass rounded-xl p-4 border border-white/[0.07] hover:border-white/15 transition-all cursor-pointer group"
+                      <m.div key={p.id} layout className="glass rounded-xl p-3 border border-white/[0.07] hover:border-white/15 transition-all cursor-pointer group"
                         whileHover={{ scale: 1.01 }}>
                         <div className="flex items-start justify-between mb-2">
                           <span className="text-xs text-gray-600">{p.client_name}</span>
@@ -173,11 +173,11 @@ export function ProjectsManager() {
                             <button onClick={() => openEdit(p)} className="p-1 text-gray-500 hover:text-white"><Pencil className="w-3 h-3" /></button>
                           </div>
                         </div>
-                        <p className="text-white text-sm font-medium mb-3 leading-snug">{p.title}</p>
+                        <p className="text-white text-sm font-medium mb-3 leading-snug break-words">{p.title}</p>
                         <div className="h-1 bg-white/10 rounded-full mb-2">
                           <div className="h-full rounded-full transition-all" style={{ width: `${p.progress}%`, background: col.color }} />
                         </div>
-                        <div className="flex items-center justify-between">
+                        <div className="flex flex-wrap items-center justify-between gap-1">
                           <span className="text-gray-600 text-xs">{p.progress}% done</span>
                           {p.due_date && <span className="text-gray-600 text-xs flex items-center gap-1"><Calendar className="w-3 h-3" />{new Date(p.due_date).toLocaleDateString()}</span>}
                         </div>

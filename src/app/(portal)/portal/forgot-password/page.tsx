@@ -2,7 +2,8 @@
 import { useState } from "react";
 import Link from "next/link";
 import { m } from "framer-motion";
-import { Zap, Mail, ArrowLeft } from "lucide-react";
+import { Mail, ArrowLeft } from "lucide-react";
+import Image from "next/image";
 import { GradientText } from "@/components/ui/GradientText";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
@@ -33,9 +34,7 @@ export default function ForgotPasswordPage() {
       <div className="absolute inset-0 bg-hero-glow pointer-events-none" />
       <m.div className="w-full max-w-sm" initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
         <div className="flex items-center gap-2 justify-center mb-8">
-          <div className="w-9 h-9 rounded-xl flex items-center justify-center" style={{ background: "linear-gradient(135deg,#7c3aed,#06b6d4)" }}>
-            <Zap className="w-5 h-5 text-white" />
-          </div>
+          <Image src="/images/logo-mark.svg" alt="The Web Start" width={36} height={36} priority />
           <span className="font-display font-bold text-xl text-white">Client <GradientText>Portal</GradientText></span>
         </div>
 

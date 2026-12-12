@@ -1,7 +1,8 @@
 "use client";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { LayoutDashboard, FolderKanban, FileText, Bell, Gift, User, LogOut, Zap } from "lucide-react";
+import { LayoutDashboard, FolderKanban, FileText, Bell, Gift, User, LogOut } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const NAV = [
@@ -26,11 +27,14 @@ export default function ClientDashboardLayout({ children }: { children: React.Re
   return (
     <div className="min-h-screen bg-white">
       <aside className="lg:fixed lg:inset-y-0 lg:left-0 lg:w-60 border-b lg:border-b-0 lg:border-r border-white/10 bg-[#07070f] flex lg:flex-col">
-        <Link href="/" className="hidden lg:flex items-center gap-2 px-5 h-16 border-b border-white/10">
-          <Zap className="w-5 h-5 text-purple-400" />
-          <span className="font-display font-bold text-white">Client Portal</span>
+        <Link href="/" className="flex items-center gap-2.5 px-4 lg:px-5 h-14 lg:h-16 lg:border-b border-white/10 shrink-0">
+          <Image src="/images/logo-mark.svg" alt="The Web Start" width={32} height={32} />
+          <span className="hidden lg:flex flex-col leading-tight">
+            <span className="font-display font-bold text-white">The Web Start</span>
+            <span className="text-xs text-gray-400">Client Portal</span>
+          </span>
         </Link>
-        <nav className="flex lg:flex-col gap-1 p-2 lg:p-3 overflow-x-auto flex-1">
+        <nav className="flex lg:flex-col gap-1 p-2 lg:p-3 overflow-x-auto flex-1 min-w-0">
           {NAV.map(({ href, label, icon: Icon, exact }) => {
             const active = exact ? pathname === href : pathname.startsWith(href);
             return (
