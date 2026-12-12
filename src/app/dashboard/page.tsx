@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import {
-  FolderKanban, CheckCircle2, FileText, Wallet, Bell, Gift, ArrowRight, AlertCircle, MessageCircle,
+  FolderKanban, CheckCircle2, FileText, Wallet, Bell, Gift, ArrowRight, AlertCircle, MessageCircle, Send,
 } from "lucide-react";
 import { StatusBadge } from "@/components/admin/StatusBadge";
 import { cn } from "@/lib/utils";
@@ -66,12 +66,18 @@ export default function DashboardHome() {
             </h1>
             <p className="text-sm text-white/80 mt-1">Your projects, invoices and updates at a glance.</p>
           </div>
+          <div className="flex flex-wrap gap-2">
+          <Link href="/dashboard/requests"
+            className="inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2.5 text-sm font-semibold text-purple-800 hover:bg-purple-50 transition-colors">
+            <Send className="w-4 h-4" /> Request a service
+          </Link>
           {whatsapp && (
             <a href={`https://wa.me/${whatsapp}`} target="_blank" rel="noopener noreferrer"
               className="inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2.5 text-sm font-semibold text-purple-800 hover:bg-purple-50 transition-colors">
               <MessageCircle className="w-4 h-4" /> Message us
             </a>
           )}
+          </div>
         </header>
 
         {outstanding && outstanding.amount > 0 && (

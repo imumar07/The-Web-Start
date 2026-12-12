@@ -5,12 +5,13 @@ import { useState } from "react";
 import { m, AnimatePresence } from "framer-motion";
 import { GradientText } from "@/components/ui/GradientText";
 import { usePathname, useRouter } from "next/navigation";
-import { LayoutDashboard, FolderKanban, FileText, Bell, Gift, User, LogOut, Menu, X, ChevronRight } from "lucide-react";
+import { LayoutDashboard, FolderKanban, FileText, Bell, Gift, User, LogOut, Menu, X, ChevronRight, Send } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const NAV = [
   { href: "/dashboard",               label: "Overview",      icon: LayoutDashboard, exact: true },
   { href: "/dashboard/projects",      label: "Projects",      icon: FolderKanban },
+  { href: "/dashboard/requests",      label: "Requests",      icon: Send },
   { href: "/dashboard/invoices",      label: "Invoices",      icon: FileText },
   { href: "/dashboard/referrals",     label: "Referrals",     icon: Gift },
   { href: "/dashboard/notifications", label: "Notifications", icon: Bell, footer: true },

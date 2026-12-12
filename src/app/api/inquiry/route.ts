@@ -3,6 +3,7 @@ import { getDB, ok, err } from "@/lib/api-helpers";
 import { createProjectInquiry } from "@/lib/db";
 import { sendInquiryNotification } from "@/lib/resend";
 import type { InquiryFormData } from "@/types/api";
+import { PORTAL_PREFIX } from "@/lib/client-requests";
 
 export async function POST(request: NextRequest) {
   try {
@@ -25,7 +26,7 @@ export async function POST(request: NextRequest) {
       timeline: body.timeline ?? null,
       project_details: body.project_details,
       reference_urls: body.reference_urls ? JSON.stringify(body.reference_urls) : null,
-      how_found: body.how_found ?? null,
+      how_found: body.how_found && !String(body.how_found).startsWith(PORTAL_PREFIX) ? body.how_found : null,
       ip_address: ip,
     });
 
