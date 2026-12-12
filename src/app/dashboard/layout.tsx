@@ -49,7 +49,7 @@ export default function ClientDashboardLayout({ children }: { children: React.Re
       <header className="lg:hidden fixed top-0 left-0 right-0 z-40 flex items-center justify-between px-4 h-14 bg-[#08081a] border-b border-white/[0.06]">
         <Link href="/dashboard" onClick={() => setOpen(false)} className="flex items-center gap-2">
           <Image src="/images/logo-mark.svg" alt="The Web Start" width={28} height={28} />
-          <span className="font-display font-bold text-sm text-white">Client Portal</span>
+          <span className="font-display font-bold text-sm text-white">The Web <GradientText>Start</GradientText></span>
         </Link>
         <button onClick={() => setOpen(v => !v)} aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open}
           className="text-gray-400 hover:text-white p-2 -mr-2">
@@ -68,8 +68,9 @@ export default function ClientDashboardLayout({ children }: { children: React.Re
               transition={{ type: "spring", stiffness: 300, damping: 30 }}>
               <div className="flex items-center gap-3 px-4 py-5 border-b border-white/[0.06]">
                 <Image src="/images/logo-mark.svg" alt="" width={32} height={32} />
-                <span className="font-display font-bold text-sm text-white">
-                  Client <GradientText>Portal</GradientText>
+                <span className="flex flex-col leading-tight">
+                  <span className="font-display font-bold text-sm text-white">The Web <GradientText>Start</GradientText></span>
+                  <span className="text-xs text-gray-400">Client Portal</span>
                 </span>
               </div>
               <nav aria-label="Main" className="flex-1 overflow-y-auto overscroll-contain py-4 px-2 space-y-0.5">
