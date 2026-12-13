@@ -49,27 +49,32 @@ export async function deleteClient(db: D1Database, id: number) {
 
 // ── Projects ───────────────────────────────────────────────────────────────────
 
+// A completed project is 100% done whatever number is stored. Applied when reading, so
+// older projects are correct too and reopening one brings its earlier figure back.
+const withProgress = <T extends Project>(p: T): T => (p.status === "completed" ? { ...p, progress: 100 } : p);
+
 export async function getAllProjects(db: D1Database): Promise<ProjectWithClient[]> {
   const { results } = await db.prepare(`
     SELECT p.*, c.name as client_name, c.email as client_email, c.company as client_company
     FROM projects p JOIN clients c ON p.client_id=c.id
     ORDER BY p.created_at DESC
   `).all<ProjectWithClient>();
-  return results ?? [];
+  return (results ?? []).map(withProgress);
 }
 
 export async function getProjectById(db: D1Database, id: number): Promise<ProjectWithClient | null> {
-  return db.prepare(`
+  const project = await db.prepare(`
     SELECT p.*, c.name as client_name, c.email as client_email, c.company as client_company
     FROM projects p JOIN clients c ON p.client_id=c.id WHERE p.id=?
   `).bind(id).first<ProjectWithClient>();
+  return project && withProgress(project);
 }
 
 export async function getClientProjects(db: D1Database, clientId: number): Promise<Project[]> {
   const { results } = await db
     .prepare("SELECT * FROM projects WHERE client_id=? ORDER BY created_at DESC")
     .bind(clientId).all<Project>();
-  return results ?? [];
+  return (results ?? []).map(withProgress);
 }
 
 export async function createProject(db: D1Database, data: {
@@ -91,7 +96,9 @@ export async function updateProject(db: D1Database, id: number, data: Partial<Pr
   const keys = Object.keys(data).filter(k => allowed.includes(k));
   if (!keys.length) return;
   const fields = keys.map(k => `${k}=?`).join(",");
-  const values = keys.map(k => (data as Record<string, unknown>)[k]);
+  const values = keys.map(k => k === "progress"
+    ? Math.min(100, Math.max(0, Math.round(Number(data.progress) || 0)))
+    : (data as Record<string, unknown>)[k]);
   return db.prepare(`UPDATE projects SET ${fields},updated_at=datetime('now') WHERE id=?`).bind(...values, id).run();
 }
 

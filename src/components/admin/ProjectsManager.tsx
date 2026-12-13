@@ -36,7 +36,7 @@ const KANBAN_COLS = [
   { id: "completed", label: "Done",      color: "#7c3aed" },
 ];
 
-const emptyForm = { client_id: "", title: "", description: "", service_type: "full-stack-development", status: "inquiry", priority: "medium", due_date: "", budget: "", notes: "", client_notes: "" };
+const emptyForm = { client_id: "", title: "", description: "", service_type: "full-stack-development", status: "inquiry", priority: "medium", due_date: "", budget: "", notes: "", client_notes: "", progress: "0" };
 
 export function ProjectsManager() {
   const [projects, setProjects] = useState<ProjectWithClient[]>([]);
@@ -50,8 +50,8 @@ export function ProjectsManager() {
   const [saving, setSaving] = useState(false);
   const [form, setForm] = useState(emptyForm);
 
-  const load = () => {
-    setLoading(true);
+  const load = (quiet = false) => {
+    if (!quiet) setLoading(true);
     Promise.all([
       fetch("/api/admin/projects").then(r => r.json()),
       fetch("/api/admin/clients").then(r => r.json()),
@@ -61,7 +61,7 @@ export function ProjectsManager() {
     }).finally(() => setLoading(false));
   };
 
-  useEffect(load, []);
+  useEffect(() => { load(); }, []);
 
   const openNew = () => {
     setEditing(null);
@@ -71,7 +71,7 @@ export function ProjectsManager() {
 
   const openEdit = (p: ProjectWithClient) => {
     setEditing(p);
-    setForm({ client_id: String(p.client_id), title: p.title, description: p.description ?? "", service_type: p.service_type, status: p.status, priority: p.priority, due_date: p.due_date ?? "", budget: String(p.budget ?? ""), notes: p.notes ?? "", client_notes: p.client_notes ?? "" });
+    setForm({ client_id: String(p.client_id), title: p.title, description: p.description ?? "", service_type: p.service_type, status: p.status, priority: p.priority, due_date: p.due_date ?? "", budget: String(p.budget ?? ""), notes: p.notes ?? "", client_notes: p.client_notes ?? "", progress: String(p.progress ?? 0) });
     setShowForm(true);
   };
 
@@ -79,7 +79,10 @@ export function ProjectsManager() {
     e.preventDefault();
     setSaving(true);
     try {
-      const body = { ...form, client_id: Number(form.client_id), budget: form.budget ? Number(form.budget) : undefined };
+      const { progress, ...fields } = form;
+      // Progress is sent only when it was edited, so a status change never overwrites the stored figure
+      const progressEdited = editing && form.status !== "completed" && progress !== String(editing.progress);
+      const body = { ...fields, client_id: Number(form.client_id), budget: form.budget ? Number(form.budget) : undefined, ...(progressEdited ? { progress: Number(progress) } : {}) };
       const url = editing ? `/api/admin/projects/${editing.id}` : "/api/admin/projects";
       const method = editing ? "PUT" : "POST";
       const res = await fetch(url, { method, headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
@@ -99,6 +102,7 @@ export function ProjectsManager() {
   const updateStatus = async (id: number, status: string) => {
     setProjects(ps => ps.map(p => p.id === id ? { ...p, status: status as ProjectWithClient["status"] } : p));
     await fetch(`/api/admin/projects/${id}`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ status }) });
+    load(true); // the progress bar depends on the status
   };
 
   const clientOpts = [{ value: "", label: "Select client..." }, ...clients.map(c => ({ value: String(c.id), label: c.name }))];
@@ -242,6 +246,8 @@ export function ProjectsManager() {
                       <Input label="Project Title" value={form.title} onChange={e => setForm(f => ({ ...f, title: e.target.value }))} required />
                       <Select label="Service" options={SERVICE_OPTS} value={form.service_type} onChange={e => setForm(f => ({ ...f, service_type: e.target.value }))} />
                       <Select label="Status" options={STATUS_OPTS} value={form.status} onChange={e => setForm(f => ({ ...f, status: e.target.value }))} />
+                      {editing && <Input label="Progress (%)" type="number" min="0" max="100" disabled={form.status === "completed"}
+                        value={form.status === "completed" ? "100" : form.progress} onChange={e => setForm(f => ({ ...f, progress: e.target.value }))} />}
                       <Input label="Due Date" type="date" value={form.due_date} onChange={e => setForm(f => ({ ...f, due_date: e.target.value }))} />
                     </div>
                     {/* Right column */}
