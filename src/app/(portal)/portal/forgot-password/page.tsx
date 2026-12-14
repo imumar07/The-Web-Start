@@ -47,7 +47,7 @@ export default function ForgotPasswordPage() {
               </div>
               <h1 className="font-display font-bold text-white text-xl">Check your inbox</h1>
               <p className="text-gray-400 text-sm">
-                If an account exists for that email, we&apos;ve sent a password reset link. It expires in <span className="text-purple-300">1 hour</span>.
+                If an account exists for that email, we&apos;ve sent a password reset link. It expires in <span className="text-purple-300">24 hours</span>.
               </p>
               <p className="text-gray-500 text-xs">Don&apos;t see it? Check your spam folder.</p>
               <Link href="/portal/login"

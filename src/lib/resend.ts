@@ -136,7 +136,7 @@ export async function sendPasswordResetEmail({ email, name, resetUrl }: { email:
         <h2 style="color:#fff;font-size:20px;margin:0 0 8px">Hi ${name},</h2>
         <p style="color:#94a3b8;font-size:14px;margin:0 0 24px">
           We received a request to reset the password for your client portal account.
-          Click the button below to choose a new password. This link expires in <strong style="color:#c4b5fd">1 hour</strong>.
+          Click the button below to choose a new password. This link expires in <strong style="color:#c4b5fd">24 hours</strong>.
         </p>
         <div style="text-align:center;margin:32px 0">
           <a href="${resetUrl}" style="background:linear-gradient(135deg,#7c3aed,#06b6d4);color:#fff;text-decoration:none;font-weight:600;font-size:15px;padding:14px 32px;border-radius:12px;display:inline-block">
