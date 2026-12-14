@@ -57,7 +57,7 @@ export default function ForgotPasswordPage() {
             </div>
           ) : (
             <div className="p-8">
-              <h1 className="font-display font-bold text-white text-2xl mb-1 text-center">Forgot password?</h1>
+              <h1 className="font-display font-bold text-white text-2xl mb-1 text-center">Reset password</h1>
               <p className="text-gray-500 text-sm text-center mb-7">Enter your email and we&apos;ll send a reset link</p>
               <form onSubmit={handleSubmit} className="space-y-4">
                 <Input name="email" type="email" label="Email" placeholder="you@company.com" required autoComplete="email" />
