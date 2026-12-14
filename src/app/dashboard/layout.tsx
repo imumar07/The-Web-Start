@@ -7,6 +7,7 @@ import { GradientText } from "@/components/ui/GradientText";
 import { usePathname, useRouter } from "next/navigation";
 import { LayoutDashboard, FolderKanban, FileText, Bell, Gift, User, LogOut, Menu, X, ChevronRight, Send } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { PORTAL_FEATURES } from "@/lib/portal-features";
 
 const NAV = [
   { href: "/dashboard",               label: "Overview",      icon: LayoutDashboard, exact: true },
@@ -16,7 +17,9 @@ const NAV = [
   { href: "/dashboard/referrals",     label: "Referrals",     icon: Gift },
   { href: "/dashboard/notifications", label: "Notifications", icon: Bell, footer: true },
   { href: "/dashboard/profile",       label: "Profile",       icon: User, footer: true },
-];
+].filter(n =>
+  (PORTAL_FEATURES.invoices || n.href !== "/dashboard/invoices") &&
+  (PORTAL_FEATURES.requests || n.href !== "/dashboard/requests"));
 
 export default function ClientDashboardLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();

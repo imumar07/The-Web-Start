@@ -6,6 +6,7 @@ import {
 } from "lucide-react";
 import { StatusBadge } from "@/components/admin/StatusBadge";
 import { cn } from "@/lib/utils";
+import { PORTAL_FEATURES } from "@/lib/portal-features";
 import type { ClientStats, Project, InvoiceWithClient, Notification } from "@/types/dashboard";
 
 interface DashboardData {
@@ -49,7 +50,7 @@ export default function DashboardHome() {
     { label: "Completed projects", value: stats.completedProjects, icon: CheckCircle2, tone: "bg-emerald-50 text-emerald-600", href: "/dashboard/projects" },
     { label: "Unpaid invoices",    value: stats.unpaidInvoices,    icon: FileText,     tone: "bg-amber-50 text-amber-600",     href: "/dashboard/invoices" },
     { label: "Total paid",         value: rupees(stats.totalPaid), icon: Wallet,       tone: "bg-cyan-50 text-cyan-600",       href: "/dashboard/invoices" },
-  ];
+  ].filter(c => PORTAL_FEATURES.invoices || !c.href.endsWith("/invoices"));
   const referralCards = [
     { label: "People referred", value: referralStats?.count ?? 0 },
     { label: "Pending",         value: rupees(referralStats?.pending ?? 0) },
@@ -67,10 +68,12 @@ export default function DashboardHome() {
             <p className="text-sm text-white/80 mt-1">Your projects, invoices and updates at a glance.</p>
           </div>
           <div className="flex flex-wrap gap-2">
-          <Link href="/dashboard/requests"
-            className="inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2.5 text-sm font-semibold text-purple-800 hover:bg-purple-50 transition-colors">
-            <Send className="w-4 h-4" /> Request a service
-          </Link>
+          {PORTAL_FEATURES.requests && (
+            <Link href="/dashboard/requests"
+              className="inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2.5 text-sm font-semibold text-purple-800 hover:bg-purple-50 transition-colors">
+              <Send className="w-4 h-4" /> Request a service
+            </Link>
+          )}
           {whatsapp && (
             <a href={`https://wa.me/${whatsapp}`} target="_blank" rel="noopener noreferrer"
               className="inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2.5 text-sm font-semibold text-purple-800 hover:bg-purple-50 transition-colors">
@@ -80,7 +83,7 @@ export default function DashboardHome() {
           </div>
         </header>
 
-        {outstanding && outstanding.amount > 0 && (
+        {PORTAL_FEATURES.invoices && outstanding && outstanding.amount > 0 && (
           <Link href="/dashboard/invoices"
             className={cn("flex items-center gap-3 rounded-2xl border p-4 transition-colors",
               outstanding.overdue ? "bg-red-50 border-red-200 text-red-800 hover:bg-red-100" : "bg-amber-50 border-amber-200 text-amber-900 hover:bg-amber-100")}>
@@ -93,7 +96,7 @@ export default function DashboardHome() {
           </Link>
         )}
 
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div className={cn("grid grid-cols-2 gap-3 sm:gap-4", cards.length > 2 && "lg:grid-cols-4")}>
           {cards.map(({ label, value, icon: Icon, tone, href }) => (
             <Link key={label} href={href} className={cn(card, "p-4 sm:p-5 hover:border-purple-300 hover:shadow-md transition-all")}>
               <span className={cn("inline-flex w-10 h-10 items-center justify-center rounded-xl", tone)}>
@@ -114,18 +117,18 @@ export default function DashboardHome() {
                     <span className="text-gray-900 text-sm font-medium truncate">{p.title}</span>
                     <StatusBadge light status={p.status} />
                   </div>
-                  <div className="flex items-center gap-3 mt-2.5">
+                  {PORTAL_FEATURES.progress && <div className="flex items-center gap-3 mt-2.5">
                     <div className="flex-1 h-2 rounded-full bg-gray-100 overflow-hidden">
                       <div className="h-full rounded-full bg-gradient-to-r from-purple-500 to-cyan-500" style={{ width: `${p.progress}%` }} />
                     </div>
                     <span className="text-xs font-medium text-gray-600 w-9 text-right">{p.progress}%</span>
-                  </div>
+                  </div>}
                   {p.due_date && <div className="text-xs text-gray-500 mt-1.5">Due {shortDate(p.due_date)}</div>}
                 </Link>
               ))}
             </Section>
 
-            <Section title="Recent invoices" icon={FileText} href="/dashboard/invoices">
+            {PORTAL_FEATURES.invoices && <Section title="Recent invoices" icon={FileText} href="/dashboard/invoices">
               {invoices.length === 0 ? <Empty icon={FileText} text="No invoices yet." /> : invoices.map(i => (
                 <Link key={i.id} href={`/dashboard/invoices/${i.id}`} className="flex items-center justify-between gap-3 px-5 py-3.5 hover:bg-gray-50">
                   <div>
@@ -135,7 +138,7 @@ export default function DashboardHome() {
                   <StatusBadge light status={i.status} />
                 </Link>
               ))}
-            </Section>
+            </Section>}
           </div>
 
           <div className="space-y-6">

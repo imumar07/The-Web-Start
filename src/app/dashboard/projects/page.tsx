@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { StatusBadge } from "@/components/admin/StatusBadge";
+import { PORTAL_FEATURES } from "@/lib/portal-features";
 import type { Project } from "@/types/dashboard";
 
 export default function ClientProjectsPage() {
@@ -31,12 +32,12 @@ export default function ClientProjectsPage() {
               </div>
               <StatusBadge light status={p.status} />
             </div>
-            <div className="flex items-center gap-3 mt-4">
+            {PORTAL_FEATURES.progress && <div className="flex items-center gap-3 mt-4">
               <div className="flex-1 h-1.5 rounded-full bg-gray-200 overflow-hidden">
                 <div className="h-full bg-gradient-to-r from-purple-500 to-cyan-500" style={{ width: `${p.progress}%` }} />
               </div>
               <span className="text-xs text-gray-600">{p.progress}%</span>
-            </div>
+            </div>}
             {p.due_date && <div className="text-xs text-gray-500 mt-3">Due {new Date(p.due_date).toLocaleDateString()}</div>}
           </Link>
         ))}

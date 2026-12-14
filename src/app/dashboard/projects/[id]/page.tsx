@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useParams } from "next/navigation";
 import { CheckCircle2, Circle, ExternalLink, FileText } from "lucide-react";
 import { StatusBadge } from "@/components/admin/StatusBadge";
+import { PORTAL_FEATURES } from "@/lib/portal-features";
 import type { Project, Milestone, ProjectFile } from "@/types/dashboard";
 
 type Detail = Project & { milestones: Milestone[]; files: ProjectFile[] };
@@ -34,17 +35,21 @@ export default function ClientProjectDetailPage() {
       </div>
       {project.description && <p className="text-gray-700 text-sm">{project.description}</p>}
 
+      {(PORTAL_FEATURES.progress || project.start_date || project.due_date || project.live_url) && (
       <div className="bg-white shadow-sm rounded-2xl border border-gray-200 p-5">
+        {PORTAL_FEATURES.progress && <>
         <div className="flex justify-between text-sm text-gray-600 mb-2"><span>Progress</span><span>{project.progress}%</span></div>
         <div className="h-2 rounded-full bg-gray-200 overflow-hidden">
           <div className="h-full bg-gradient-to-r from-purple-500 to-cyan-500" style={{ width: `${project.progress}%` }} />
         </div>
-        <div className="flex flex-wrap gap-x-6 gap-y-1 text-xs text-gray-500 mt-4">
+        </>}
+        <div className={`flex flex-wrap gap-x-6 gap-y-1 text-xs text-gray-500 ${PORTAL_FEATURES.progress ? "mt-4" : ""}`}>
           {project.start_date && <span>Started {new Date(project.start_date).toLocaleDateString()}</span>}
           {project.due_date && <span>Due {new Date(project.due_date).toLocaleDateString()}</span>}
           {project.live_url && <a href={project.live_url} target="_blank" rel="noopener noreferrer" className="text-purple-600 inline-flex items-center gap-1">Live site <ExternalLink className="w-3 h-3" /></a>}
         </div>
       </div>
+      )}
 
       {project.client_notes && (
         <div className="bg-white shadow-sm rounded-2xl border border-gray-200 p-5">
