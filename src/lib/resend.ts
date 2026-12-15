@@ -128,11 +128,15 @@ export async function sendPasswordResetEmail({ email, name, resetUrl }: { email:
     subject: "Reset your password — The Web Start",
     html: `
       <div style="font-family:sans-serif;max-width:480px;margin:0 auto;background:#04040a;color:#e2e8f0;padding:32px;border-radius:16px;border:1px solid #1e1b4b">
-        <div style="text-align:center;margin-bottom:24px">
-          <div style="display:inline-flex;align-items:center;gap:10px;background:linear-gradient(135deg,#7c3aed,#06b6d4);padding:10px 20px;border-radius:12px">
-            <span style="font-size:18px;font-weight:700;color:#fff">⚡ The Web Start</span>
-          </div>
-        </div>
+        <!-- A table and a hosted PNG: email apps ignore flex layouts and SVG images -->
+        <table role="presentation" align="center" cellpadding="0" cellspacing="0" border="0" style="margin:0 auto 24px">
+          <tr>
+            <td valign="middle" style="padding-right:12px">
+              <img src="https://thewebstart.in/images/logo-mark.png" width="40" height="40" alt="" style="display:block;border:0">
+            </td>
+            <td valign="middle" style="font-size:19px;font-weight:700;color:#ffffff">The Web <span style="color:#67e8f9">Start</span></td>
+          </tr>
+        </table>
         <h2 style="color:#fff;font-size:20px;margin:0 0 8px">Hi ${name},</h2>
         <p style="color:#94a3b8;font-size:14px;margin:0 0 24px">
           We received a request to reset the password for your client portal account.
